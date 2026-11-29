@@ -189,7 +189,7 @@
        toque no link do desafio de novo.</p>
   </div>
 
-  <footer id="t-rodape">Milim &middot; jogo de palavras em portugues, ingles e espanhol</footer>
+  <footer id="t-rodape">Milim &middot; jogo de palavras em portugues, ingles, espanhol, turco e chines</footer>
 </main>
 
 <script>
@@ -213,8 +213,45 @@
   // o desafio era em portugues - e nao abria. A pagina tambem fala ingles.
   // O espanhol (19/10/2026) vai pelo mesmo caminho, com "&i=es".
   var lingua = (parametros.get('i') || '').toLowerCase();
-  if (lingua !== 'en' && lingua !== 'es') lingua = '';
+  // Turco e chines (29/11/2026), com "&i=tr" e "&i=zh".
+  if (['en', 'es', 'tr', 'zh'].indexOf(lingua) < 0) lingua = '';
   var emIngles = lingua === 'en';
+  var outrasLinguas = {
+    tr: {
+      't-sub': 'kelime bulma oyunu',
+      't-chamada': 'Bir arkadaşın sana kelimesini bulman için meydan okudu.',
+      'abrir': "MILIM'DE AÇ",
+      't-cole': 'Ya da bu kodu oyuna yapıştır',
+      't-como': "Milim'i aç, OYNA'ya dokun ve kodu ARKADAŞTAN MEYDAN OKUMA kısmına yapıştır.",
+      't-sem': 'Bu bağlantıda meydan okuma yok.',
+      't-peca': 'Arkadaşından bağlantıyı tam olarak yeniden göndermesini iste. WhatsApp bazen başka metinle gelen adresi keser.',
+      't-ainda': 'Oyun sende yok mu?',
+      'baixar': "GOOGLE PLAY'DEN İNDİR",
+      't-depois': "Milim Google Play'de. Yükledikten sonra bu sohbete dön ve meydan okuma bağlantısına tekrar dokun.",
+      't-rodape': 'Milim · Türkçe, İngilizce, Portekizce, İspanyolca ve Çince kelime oyunu'
+    },
+    zh: {
+      't-sub': '猜字游戏',
+      't-chamada': '有朋友向你发出挑战，来猜他的词吧。',
+      'abrir': '在 MILIM 中打开',
+      't-cole': '或在游戏中粘贴这个代码',
+      't-como': '打开 Milim，点“开始游戏”，再把代码粘贴到“好友挑战”。',
+      't-sem': '这个链接没有带来任何挑战。',
+      't-peca': '请朋友再完整传一次链接。WhatsApp 有时会在地址后面接着其他文本时把它截断。',
+      't-ainda': '还没有这个游戏吗？',
+      'baixar': '在 GOOGLE PLAY 下载',
+      't-depois': 'Milim 已在 Google Play 上架。安装后，回到这个对话，再点一次挑战链接。',
+      't-rodape': 'Milim · 支持中文（拼音）、英文、葡萄牙文、西班牙文与土耳其文的猜字游戏'
+    }
+  };
+  if (outrasLinguas[lingua]) {
+    document.documentElement.lang = lingua === 'zh' ? 'zh-Hans' : 'tr';
+    var textosOutra = outrasLinguas[lingua];
+    for (var idOutra in textosOutra) {
+      var elementoOutro = document.getElementById(idOutra);
+      if (elementoOutro) elementoOutro.textContent = textosOutra[idOutra];
+    }
+  }
   if (lingua === 'es') {
     document.documentElement.lang = 'es';
     var textosEs = {
@@ -228,7 +265,7 @@
       't-ainda': '¿Aún no tienes el juego?',
       'baixar': 'DISPONIBLE EN GOOGLE PLAY',
       't-depois': 'Milim está en Google Play. Después de instalarlo, vuelve a este chat y toca otra vez el enlace del reto.',
-      't-rodape': 'Milim · un juego de palabras en español, inglés y portugués'
+      't-rodape': 'Milim · un juego de palabras en español, inglés, portugués, turco y chino'
     };
     for (var idEs in textosEs) {
       var elementoEs = document.getElementById(idEs);
@@ -248,7 +285,7 @@
       't-ainda': "Don't have the game yet?",
       'baixar': 'GET IT ON GOOGLE PLAY',
       't-depois': 'Milim is on Google Play. After installing it, come back to this chat and tap the challenge link again.',
-      't-rodape': 'Milim \u00b7 a word game in English, Portuguese and Spanish'
+      't-rodape': 'Milim \u00b7 a word game in English, Portuguese, Spanish, Turkish and Chinese'
     };
     for (var id in textos) {
       var elemento = document.getElementById(id);

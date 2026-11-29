@@ -2,6 +2,16 @@
   "itens": [
     {
       "tipo": "versao",
+      "data": "2026-11-29",
+      "versao": "7.0",
+      "pt": "Milim agora em turco e chinês! Troque a língua nos Ajustes, no botão da bandeira lá no alto. Para jogar com amigos numa sala em turco ou chinês, todos precisam da versão 7.0: atualize na Play.",
+      "en": "Milim now speaks Turkish and Chinese! Change the language in Settings, with the flag button at the top. To play with friends in a Turkish or Chinese room, everyone needs version 7.0: update on Google Play.",
+      "es": "¡Milim ahora en turco y chino! Cambia el idioma en Ajustes, con el botón de la bandera arriba. Para jugar con amigos en una sala en turco o chino, todos necesitan la versión 7.0: actualiza en Google Play.",
+      "tr": "Milim artık Türkçe ve Çince! Dili Ayarlar'da, üstteki dil düğmesine dokunarak değiştir. Türkçe veya Çince bir odada arkadaşlarınla oynamak için herkesin 7.0 sürümünü kullanması gerekiyor: Google Play'den güncelle.",
+      "zh": "Milim 现在支持土耳其文和中文（拼音）！在“设置”中点上方的语言按钮即可切换。要和好友在土耳其文或中文房间里一起玩，所有人都需要 7.0 版本，请到 Google Play 更新。"
+    },
+    {
+      "tipo": "versao",
       "data": "2026-11-20",
       "versao": "6.8",
       "pt": "Natal no Milim! De 1º de dezembro até o Ano Novo, telas enfeitadas e gorro de Papai Noel no seu avatar. E no dia 25, uma Palavra do Dia especial com duas palavras. Atualize na Play para não perder!",
