@@ -302,6 +302,14 @@
   // 05/12/2026): o app de iPhone nao registra esse atalho; quem tem o jogo
   // abre direto pelo link (apple-app-site-association), sem passar por aqui.
   var ID_NA_APP_STORE = '';
+  // O que fazer com o codigo enquanto o jogo nao existe no iPhone (05/12/2026).
+  var guardeOCodigo = {
+    '': 'Guarde este código: quando o Milim chegar ao iPhone, abra o jogo, toque em JOGAR e cole em DESAFIO DE UM AMIGO.',
+    en: 'Save this code: when Milim arrives on iPhone, open the game, tap PLAY and paste it in FRIEND CHALLENGE.',
+    es: 'Guarda este código: cuando Milim llegue al iPhone, abre el juego, toca JUGAR y pégalo en RETO DE UN AMIGO.',
+    tr: "Bu kodu sakla: Milim iPhone'a geldiğinde oyunu aç, OYNA'ya dokun ve kodu ARKADAŞTAN MEYDAN OKUMA kısmına yapıştır.",
+    zh: '先保存这个代码：Milim 登陆 iPhone 后，打开游戏，点“开始游戏”，再把代码粘贴到“好友挑战”。'
+  };
   var ehIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var textosDoIphone = {
@@ -326,6 +334,7 @@
     } else {
       botaoBaixar.classList.add('escondido');
       document.getElementById('t-depois').textContent = doIphone.breve;
+      document.getElementById('t-como').textContent = guardeOCodigo[lingua] || guardeOCodigo[''];
     }
     document.getElementById('abrir').classList.add('escondido');
   }
