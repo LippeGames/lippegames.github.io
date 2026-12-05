@@ -293,6 +293,43 @@
     }
   }
 
+  // O IPHONE E O IPAD (05/12/2026). Enquanto o Milim nao estiver na App
+  // Store, ID_NA_APP_STORE fica vazio: no iPhone a pagina nao mostra o botao
+  // da Google Play (que la nao serve), diz que o jogo chega em breve e nao
+  // tenta abrir o milim:// (o Safari mostraria "endereco invalido"). O codigo
+  // do desafio continua na tela. Com o numero do app preenchido, o botao leva
+  // a App Store. NO IPHONE A PAGINA NUNCA TENTA O milim:// (revisao de
+  // 05/12/2026): o app de iPhone nao registra esse atalho; quem tem o jogo
+  // abre direto pelo link (apple-app-site-association), sem passar por aqui.
+  var ID_NA_APP_STORE = '';
+  var ehIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var textosDoIphone = {
+    '':   { loja: 'BAIXAR NA APP STORE', depois: 'O Milim está na App Store. Depois de instalar, volte a esta conversa e toque no link do desafio de novo.',
+            breve: 'O Milim para iPhone e iPad chega em breve. Enquanto isso, dá para jogar no Android.' },
+    en:   { loja: 'DOWNLOAD ON THE APP STORE', depois: 'Milim is on the App Store. After installing it, come back to this chat and tap the challenge link again.',
+            breve: 'Milim for iPhone and iPad is coming soon. Meanwhile, you can play it on Android.' },
+    es:   { loja: 'DESCARGAR EN EL APP STORE', depois: 'Milim está en el App Store. Después de instalarlo, vuelve a este chat y toca otra vez el enlace del reto.',
+            breve: 'Milim para iPhone y iPad llega pronto. Mientras tanto, puedes jugarlo en Android.' },
+    tr:   { loja: "APP STORE'DAN İNDİR", depois: "Milim App Store'da. Yükledikten sonra bu sohbete dön ve meydan okuma bağlantısına tekrar dokun.",
+            breve: "iPhone ve iPad için Milim yakında geliyor. Bu arada Android'de oynayabilirsin." },
+    zh:   { loja: '在 APP STORE 下载', depois: 'Milim 已在 App Store 上架。安装后，回到这个对话，再点一次挑战链接。',
+            breve: 'Milim 的 iPhone 和 iPad 版即将推出。在此之前，你可以在 Android 上玩。' }
+  };
+  if (ehIphone) {
+    var doIphone = textosDoIphone[lingua] || textosDoIphone[''];
+    var botaoBaixar = document.getElementById('baixar');
+    if (ID_NA_APP_STORE) {
+      botaoBaixar.href = 'https://apps.apple.com/app/id' + ID_NA_APP_STORE;
+      botaoBaixar.textContent = doIphone.loja;
+      document.getElementById('t-depois').textContent = doIphone.depois;
+    } else {
+      botaoBaixar.classList.add('escondido');
+      document.getElementById('t-depois').textContent = doIphone.breve;
+    }
+    document.getElementById('abrir').classList.add('escondido');
+  }
+
   var comDesafio = document.getElementById('com-desafio');
   var semDesafio = document.getElementById('sem-desafio');
 
@@ -311,9 +348,11 @@
   // tem mas o aparelho nao conferiu o endereco - e neste segundo caso o
   // atalho resolve. Se nao houver aplicativo para atender, o navegador
   // simplesmente ignora e a pagina continua na tela.
-  window.setTimeout(function () {
-    window.location.href = atalho;
-  }, 400);
+  if (!ehIphone) {
+    window.setTimeout(function () {
+      window.location.href = atalho;
+    }, 400);
+  }
 })();
 </script>
 </body>
