@@ -163,3 +163,7 @@ video.unrulymedia.com, 947824792, RESELLER
 video.unrulymedia.com, 703273072, RESELLER
 video.unrulymedia.com, 201313863, RESELLER
 videoheroes.tv, 212499, RESELLER, 064bc410192443d8
+# 06/12/2026: + 3 vendedores que a Unity pediu em 28/11 (iguais ao lippestudios.com; o Marketing URL do Milim na App Store e lippegames.github.io).
+monetrix.ai, 10761, RESELLER
+playdigo.com, 1965, RESELLER
+start.io, 131192070, RESELLER
