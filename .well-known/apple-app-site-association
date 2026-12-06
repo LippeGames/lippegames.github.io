@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WK93BHXGP9.com.lippegames.milim"],
+        "components": [
+          { "/": "/milim/", "?": { "d": "*" }, "comment": "Milim: link do desafio (?d=CODIGO)" },
+          { "/": "/milim/index.html", "?": { "d": "*" }, "comment": "Milim: o mesmo, com index.html" }
+        ]
+      }
+    ]
+  }
+}
