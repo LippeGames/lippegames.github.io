@@ -150,7 +150,8 @@
     color: var(--amarelo);
     font-weight: 600;
     font-size: 16px;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     margin: -6px 0 18px;
   }
 
@@ -175,7 +176,7 @@
     <p class="chamada" id="t-chamada">Um amigo te desafiou a descobrir a palavra dele.</p>
 
     <a id="abrir" class="botao" href="#">ABRIR NO MILIM</a>
-    <a id="dica-loja" class="dica escondido" href="#baixar"></a>
+    <a id="dica-loja" class="dica escondido" href="#caixa-loja" aria-live="polite"></a>
 
     <div class="caixa">
       <h2 id="t-cole">Ou cole este código no jogo</h2>
@@ -192,7 +193,7 @@
     </div>
   </div>
 
-  <div class="caixa">
+  <div class="caixa" id="caixa-loja">
     <h2 id="t-ainda">Ainda não tem o jogo?</h2>
     <a id="baixar" class="botao secundario"
        href="https://play.google.com/store/apps/details?id=com.lippegames.milim">
@@ -384,6 +385,13 @@
     };
     var dica = document.getElementById('dica-loja');
     dica.textContent = naoAbriu[lingua] || naoAbriu[''];
+    dica.addEventListener('click', function (evento) {
+      var caixa = document.getElementById('caixa-loja');
+      if (caixa && caixa.scrollIntoView) {
+        if (evento && evento.preventDefault) evento.preventDefault();
+        caixa.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
     var espera = null;
     // O iPhone pausa o relogio da pagina enquanto o jogo esta aberto: a
     // espera pode terminar so quando a pessoa VOLTA ao Safari. Por isso
@@ -398,8 +406,10 @@
         espera = null;
         if (saiu || document.hidden) return;   // o jogo abriu
         dica.classList.remove('escondido');
-        // O botao da loja deixa de ser o discreto e vira o principal.
+        // O botao da loja vira o principal, e o de abrir vira o discreto:
+        // um botao verde cheio so na tela.
         document.getElementById('baixar').classList.remove('secundario');
+        document.getElementById('abrir').classList.add('secundario');
       }, 2000);
     });
   }
