@@ -143,6 +143,17 @@
 
   footer { color: var(--texto-fraco); font-size: 13px; margin-top: 8px; }
 
+  /* "Nao abriu?" no iPhone (10/12/2026): aparece embaixo do ABRIR NO MILIM
+     quando o jogo nao abriu, e leva ao botao da App Store. */
+  .dica {
+    display: block;
+    color: var(--amarelo);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    margin: -6px 0 18px;
+  }
+
   .escondido { display: none; }
 </style>
 </head>
@@ -164,6 +175,7 @@
     <p class="chamada" id="t-chamada">Um amigo te desafiou a descobrir a palavra dele.</p>
 
     <a id="abrir" class="botao" href="#">ABRIR NO MILIM</a>
+    <a id="dica-loja" class="dica escondido" href="#baixar"></a>
 
     <div class="caixa">
       <h2 id="t-cole">Ou cole este código no jogo</h2>
@@ -298,9 +310,12 @@
   // da Google Play (que la nao serve), diz que o jogo chega em breve e nao
   // tenta abrir o milim:// (o Safari mostraria "endereco invalido"). O codigo
   // do desafio continua na tela. Com o numero do app preenchido, o botao leva
-  // a App Store. NO IPHONE A PAGINA NUNCA TENTA O milim:// (revisao de
-  // 05/12/2026): o app de iPhone nao registra esse atalho; quem tem o jogo
-  // abre direto pelo link (apple-app-site-association), sem passar por aqui.
+  // a App Store. NO IPHONE A PAGINA NAO TENTA O milim:// SOZINHA: sem o
+  // jogo instalado, o Safari mostraria "endereco invalido". Quem tem o jogo
+  // quase sempre abre direto pelo link (apple-app-site-association), sem
+  // passar por aqui. Desde a 7.2 (no ar em 07/12/2026) o app de iPhone
+  // registra o milim://, entao o botao ABRIR NO MILIM aparece no iPhone
+  // (10/12/2026) para quem caiu aqui com o jogo instalado - so no toque.
   var ID_NA_APP_STORE = '6843498791';
   // O que fazer com o codigo enquanto o jogo nao existe no iPhone (05/12/2026).
   var guardeOCodigo = {
@@ -336,7 +351,7 @@
       document.getElementById('t-depois').textContent = doIphone.breve;
       document.getElementById('t-como').textContent = guardeOCodigo[lingua] || guardeOCodigo[''];
     }
-    document.getElementById('abrir').classList.add('escondido');
+    if (!ID_NA_APP_STORE) document.getElementById('abrir').classList.add('escondido');
   }
 
   var comDesafio = document.getElementById('com-desafio');
@@ -352,6 +367,42 @@
   document.getElementById('codigo').textContent = 'MILIM-' + codigo;
   document.getElementById('abrir').href = atalho;
   comDesafio.classList.remove('escondido');
+
+  // NO IPHONE, "NAO ABRIU?" (10/12/2026, escolha do Philippe: 7.a). Sem o
+  // jogo, o milim:// nao abre nada (o Safari avisa que o endereco nao
+  // existe). Se 2 s depois do toque a pagina ainda estiver na frente, ela
+  // mostra "Nao abriu? Baixe na App Store" e destaca o botao da loja - mas
+  // NAO leva para a loja sozinha: quem tem o jogo pode estar decidindo no
+  // "Abrir no Milim?", e seria jogado para a loja no meio da escolha.
+  if (ehIphone && ID_NA_APP_STORE) {
+    var naoAbriu = {
+      '': 'Não abriu? Baixe o Milim na App Store ↓',
+      en: "Didn't open? Get Milim on the App Store ↓",
+      es: '¿No se abrió? Descarga Milim en el App Store ↓',
+      tr: "Açılmadı mı? Milim'i App Store'dan indir ↓",
+      zh: '没有打开？在 App Store 下载 Milim ↓'
+    };
+    var dica = document.getElementById('dica-loja');
+    dica.textContent = naoAbriu[lingua] || naoAbriu[''];
+    var espera = null;
+    // O iPhone pausa o relogio da pagina enquanto o jogo esta aberto: a
+    // espera pode terminar so quando a pessoa VOLTA ao Safari. Por isso
+    // vale "a pagina saiu da frente em algum momento", e nao so "agora".
+    var saiu = false;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) saiu = true; });
+    window.addEventListener('pagehide', function () { saiu = true; });
+    document.getElementById('abrir').addEventListener('click', function () {
+      if (espera !== null) window.clearTimeout(espera);
+      saiu = false;
+      espera = window.setTimeout(function () {
+        espera = null;
+        if (saiu || document.hidden) return;   // o jogo abriu
+        dica.classList.remove('escondido');
+        // O botao da loja deixa de ser o discreto e vira o principal.
+        document.getElementById('baixar').classList.remove('secundario');
+      }, 2000);
+    });
+  }
 
   // Tenta abrir o jogo sozinho. Quem chegou ate aqui ou nao tem o jogo, ou
   // tem mas o aparelho nao conferiu o endereco - e neste segundo caso o
