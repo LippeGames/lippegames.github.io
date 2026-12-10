@@ -12,11 +12,14 @@
   Quem tem o Milim instalado quase nunca chega a ver isto: o Android reconhece
   o endereco e abre o jogo direto. Esta pagina e a rede de seguranca para os
   outros casos - jogo nao instalado, computador, ou aparelho que nao conferiu
-  o endereco - e para eles ela faz tres coisas:
+  o endereco - e para eles ela faz quatro coisas:
 
     1. tenta o atalho interno `milim://`, que abre o jogo mesmo sem a conferencia;
     2. mostra um botao para tentar de novo, se a primeira tentativa nao pegar;
-    3. mostra o codigo por extenso, para colar dentro do jogo na mao.
+    3. mostra o codigo por extenso, para colar dentro do jogo na mao;
+    4. (10/12/2026) deixa jogar a palavra ali mesmo, no navegador, e no fim
+       convida a baixar o Milim. A regra e a grade ficam no jogo.js, e as
+       palavras em palavras/<lingua>.txt.
 
   O codigo viaja no endereco como `?d=XFTRQ`. Ele nao entrega a palavra: e a
   palavra cifrada, a mesma coisa que o jogo manda no WhatsApp.
@@ -156,6 +159,159 @@
   }
 
   .escondido { display: none; }
+
+  /* ---------- O DESAFIO JOGADO AQUI (10/12/2026, jogo.js) ----------
+     Com um desafio valido, a pagina vira o jogo: titulo menor, o ABRIR NO
+     MILIM compacto em cima, a grade e o teclado logo abaixo. Tudo tem de
+     caber numa tela de 375 x 667 sem passar do teclado. */
+  body.jogando { padding: 10px 8px 40px; }
+  body.jogando h1 { font-size: 28px; margin: 0 0 2px; }
+  body.jogando .subtitulo,
+  body.jogando .quadrados { display: none; }
+  body.jogando .chamada { font-size: 16px; line-height: 1.35; margin: 0 0 10px; }
+  body.jogando #abrir { font-size: 16px; padding: 11px 16px; margin-bottom: 4px; }
+  body.jogando .dica { margin: 8px 0 6px; }
+
+  .aqui { color: var(--texto-fraco); font-size: 13px; margin: 4px 0 8px; }
+
+  /* A casa cresce com a altura da tela, entre 36 e 58 px. */
+  /* E nunca mais larga que a tela (5 casas, 4 vaos e a margem da pagina). */
+  .grade {
+    --casa: min(clamp(36px, calc((100vh - 372px) / 6 - 6px), 58px), calc((100vw - 40px) / 5));
+    position: relative;
+    display: grid;
+    gap: 6px;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+  @supports (height: 100svh) {
+    .grade { --casa: min(clamp(36px, calc((100svh - 372px) / 6 - 6px), 58px), calc((100vw - 40px) / 5)); }
+  }
+  .linha { display: grid; grid-template-columns: repeat(5, var(--casa)); gap: 6px; }
+  .casa {
+    width: var(--casa);
+    height: var(--casa);
+    border: 2px solid var(--contorno);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--casa) * 0.55);
+    font-weight: 700;
+    line-height: 1;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .casa.cheia { border-color: #565758; }
+  .casa[data-e="1"] { --cor: var(--contorno); }
+  .casa[data-e="2"] { --cor: var(--amarelo); }
+  .casa[data-e="3"] { --cor: var(--verde); }
+  .casa[data-e] { background: var(--cor); border-color: var(--cor); }
+
+  /* A casa vira e so troca de cor no meio da virada, uma depois da outra. */
+  .casa.virar {
+    animation: virar 440ms ease-in-out both;
+    animation-delay: var(--atraso, 0ms);
+  }
+  @keyframes virar {
+    0%   { transform: scaleY(1); background: transparent; border-color: #565758; }
+    49%  { background: transparent; border-color: #565758; }
+    50%  { transform: scaleY(0); background: var(--cor); border-color: var(--cor); }
+    100% { transform: scaleY(1); background: var(--cor); border-color: var(--cor); }
+  }
+  .casa.pulo { animation: pulo 110ms ease-out; }
+  @keyframes pulo { 50% { transform: scale(1.1); } }
+  .linha.tremer { animation: tremer 420ms ease-in-out; }
+  @keyframes tremer {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .casa.virar, .casa.pulo, .linha.tremer { animation: none; }
+  }
+
+  /* O aviso curto ("fora da lista") fica por cima da grade, sem empurrar nada. */
+  .aviso-jogo {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: var(--texto);
+    color: var(--fundo);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+  .aviso-jogo.visivel { opacity: 1; }
+
+  .teclado {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin: 0 auto 18px;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .fila { display: flex; gap: 5px; justify-content: center; }
+  .fila .vao { flex: 0.5 1 0; }
+  .tecla {
+    flex: 1 1 0;
+    min-width: 0;
+    height: clamp(44px, 7.5vh, 56px);
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #818384;
+    color: var(--texto);
+    font: 700 18px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tecla:active { filter: brightness(0.85); }
+  .tecla.larga { flex: 1.5 1 0; font-size: 12px; }
+  .tecla.apagar { font-size: 22px; }
+  .tecla[data-e="1"] { background: var(--contorno); }
+  .tecla[data-e="2"] { background: var(--amarelo); }
+  .tecla[data-e="3"] { background: var(--verde); }
+
+  /* Telas baixas (iPhone SE com as barras do Safari): aperta o topo. */
+  @media (max-height: 620px) {
+    body.jogando h1 { font-size: 22px; }
+    body.jogando .chamada { font-size: 14px; margin-bottom: 6px; }
+    body.jogando #abrir { padding: 9px 14px; }
+    .aqui { display: none; }
+    .grade { --casa: min(clamp(32px, calc((100vh - 300px) / 6 - 6px), 58px), calc((100vw - 40px) / 5)); }
+    .tecla { height: 42px; }
+  }
+
+  /* O .escondido vem antes no arquivo: sem isto o display destes venceria. */
+  .teclado.escondido, .fim.escondido { display: none; }
+
+  .fim { margin-top: 4px; }
+  .fim .fim-titulo { color: var(--texto); font-size: 22px; font-weight: 700; margin: 0 0 10px; }
+  .fim .palavra-revelada {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--verde);
+    margin: 0 0 12px;
+  }
+  .fim .fim-convite { color: var(--texto); font-size: 16px; margin: 0 0 16px; }
+  .fim .botao { margin-bottom: 12px; }
+  .fim .compartilhar { width: 100%; font-family: inherit; cursor: pointer; margin-bottom: 0; }
+  .fim .copiado { color: var(--verde); font-weight: 600; }
+  .recado { font-size: 17px; line-height: 1.5; }
 </style>
 </head>
 
@@ -177,6 +333,9 @@
 
     <a id="abrir" class="botao" href="#">ABRIR NO MILIM</a>
     <a id="dica-loja" class="dica escondido" href="#caixa-loja" aria-live="polite"></a>
+
+    <!-- A grade e o teclado para jogar aqui mesmo: o jogo.js monta. -->
+    <div id="jogo" class="escondido"></div>
 
     <div class="caixa">
       <h2 id="t-cole">Ou cole este código no jogo</h2>
@@ -355,6 +514,9 @@
     if (!ID_NA_APP_STORE) document.getElementById('abrir').classList.add('escondido');
   }
 
+  // O que o jogo.js precisa para montar a partida aqui mesmo (10/12/2026).
+  window.milimDesafio = { codigo: codigo, lingua: lingua, ehIphone: ehIphone };
+
   var comDesafio = document.getElementById('com-desafio');
   var semDesafio = document.getElementById('sem-desafio');
 
@@ -418,12 +580,18 @@
   // tem mas o aparelho nao conferiu o endereco - e neste segundo caso o
   // atalho resolve. Se nao houver aplicativo para atender, o navegador
   // simplesmente ignora e a pagina continua na tela.
-  if (!ehIphone) {
+  // SO NO ANDROID (10/12/2026, escolha do Philippe: 7.a). No computador o
+  // navegador mostrava uma tela de erro ("nao foi possivel abrir"); la,
+  // e no iPhone, o milim:// so abre pelo botao ABRIR NO MILIM.
+  var ehAndroid = /Android/i.test(navigator.userAgent);
+  if (ehAndroid) {
     window.setTimeout(function () {
       window.location.href = atalho;
     }, 400);
   }
 })();
 </script>
+<!-- O desafio jogado no navegador: a regra do jogo e a grade (10/12/2026). -->
+<script src="jogo.js"></script>
 </body>
 </html>
