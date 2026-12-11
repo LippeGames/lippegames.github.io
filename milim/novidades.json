@@ -2,6 +2,16 @@
   "itens": [
     {
       "tipo": "versao",
+      "data": "2026-12-11",
+      "versao": "7.3",
+      "pt": "Chegou o Ranking Mundial! Veja os melhores no geral, por língua e da semana, e toque num jogador para ver as medalhas. E tem Meta da semana: jogue a palavra do dia em 5 dias da semana e ganhe medalhas novas. Atualize o jogo para entrar!",
+      "en": "The World Leaderboard is here! See the best players overall, by language and this week, and tap a player to see their medals. Plus a Weekly goal: play the word of the day on 5 days of the week and earn new medals. Update the game to join!",
+      "es": "¡Llegó la Clasificación mundial! Mira a los mejores en general, por idioma y de la semana, y toca a un jugador para ver sus medallas. Y hay Meta semanal: juega la palabra del día 5 días de la semana y gana medallas nuevas. ¡Actualiza el juego para participar!",
+      "tr": "Dünya Sıralaması geldi! En iyileri genel, dile göre ve bu hafta olarak gör; madalyalarını görmek için bir oyuncuya dokun. Bir de Haftalık hedef var: haftanın 5 gününde günün kelimesini oyna, yeni madalyalar kazan. Katılmak için oyunu güncelle!",
+      "zh": "世界排行榜来了！查看总榜、按语言和本周的最佳玩家，点击玩家即可查看奖牌。还有每周目标：一周内有 5 天玩每日一词，赢取新奖牌。更新游戏即可参加！"
+    },
+    {
+      "tipo": "versao",
       "data": "2026-11-29",
       "versao": "7.0",
       "pt": "Milim agora em turco e chinês! Troque a língua nos Ajustes, no botão da bandeira lá no alto. Para jogar com amigos numa sala em turco ou chinês, todos precisam da versão 7.0: atualize na Play.",
