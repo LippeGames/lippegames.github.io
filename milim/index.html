@@ -531,6 +531,17 @@
     botaoDaLoja.href = 'https://lippestudios.com/milim/';
     botaoDaLoja.textContent = doComputador.loja;
     document.getElementById('t-depois').textContent = doComputador.depois;
+    // O ABRIR NO MILIM some: no computador o milim:// so da tela de erro.
+    document.getElementById('abrir').classList.add('escondido');
+  }
+
+  var ehNavegadorDeApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/i.test(navigator.userAgent);
+  // Com ou sem desafio: dentro do Instagram/Facebook, o BAIXAR abre o app da Google Play (e nao
+  // a pagina da Play dentro do navegador do app). Sem a Play, a pagina web.
+  if (ehAndroid && ehNavegadorDeApp) {
+    document.getElementById('baixar').href =
+      'intent://details?id=com.lippegames.milim#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent('https://play.google.com/store/apps/details?id=com.lippegames.milim') + ';end';
   }
 
   // O que o jogo.js precisa para montar a partida aqui mesmo (10/12/2026).
@@ -550,7 +561,6 @@
   // NO ANDROID, O BOTAO USA O intent:// (revisao pre-AAB 7.3): sem o jogo,
   // o milim:// dava "endereco invalido" dentro do Instagram e do Facebook. O
   // intent:// diz o pacote e, sem o jogo, leva para a Google Play.
-  var ehNavegadorDeApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/i.test(navigator.userAgent);
   var pelaIntencao = 'intent://d/' + codigo + (lingua ? '?i=' + lingua : '') +
     '#Intent;scheme=milim;package=com.lippegames.milim;S.browser_fallback_url=' +
     encodeURIComponent('https://play.google.com/store/apps/details?id=com.lippegames.milim') + ';end';
