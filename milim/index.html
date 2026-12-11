@@ -514,6 +514,25 @@
     if (!ID_NA_APP_STORE) document.getElementById('abrir').classList.add('escondido');
   }
 
+  // NO COMPUTADOR (revisao pre-AAB 7.3): o botao da loja leva para a pagina
+  // do Milim no site da Lippe Studios, que tem as duas lojas - e nao so a
+  // Google Play.
+  var ehAndroid = /Android/i.test(navigator.userAgent);
+  if (!ehIphone && !ehAndroid) {
+    var textosDoComputador = {
+      '': { loja: 'BAIXAR O MILIM', depois: 'O Milim está na Google Play e na App Store. Depois de instalar no celular, abra o link do desafio por lá.' },
+      en: { loja: 'GET MILIM', depois: 'Milim is on Google Play and the App Store. After installing it on your phone, open the challenge link there.' },
+      es: { loja: 'DESCARGAR MILIM', depois: 'Milim está en Google Play y en el App Store. Después de instalarlo en el celular, abre allí el enlace del reto.' },
+      tr: { loja: "MILIM'I İNDİR", depois: "Milim, Google Play'de ve App Store'da. Telefonuna yükledikten sonra meydan okuma bağlantısını orada aç." },
+      zh: { loja: '下载 MILIM', depois: 'Milim 已在 Google Play 和 App Store 上架。在手机上安装后，请在手机上打开挑战链接。' }
+    };
+    var doComputador = textosDoComputador[lingua] || textosDoComputador[''];
+    var botaoDaLoja = document.getElementById('baixar');
+    botaoDaLoja.href = 'https://lippestudios.com/milim/';
+    botaoDaLoja.textContent = doComputador.loja;
+    document.getElementById('t-depois').textContent = doComputador.depois;
+  }
+
   // O que o jogo.js precisa para montar a partida aqui mesmo (10/12/2026).
   window.milimDesafio = { codigo: codigo, lingua: lingua, ehIphone: ehIphone };
 
@@ -528,7 +547,14 @@
   var atalho = 'milim://d/' + codigo + (lingua ? '?i=' + lingua : '');
 
   document.getElementById('codigo').textContent = 'MILIM-' + codigo;
-  document.getElementById('abrir').href = atalho;
+  // NO ANDROID, O BOTAO USA O intent:// (revisao pre-AAB 7.3): sem o jogo,
+  // o milim:// dava "endereco invalido" dentro do Instagram e do Facebook. O
+  // intent:// diz o pacote e, sem o jogo, leva para a Google Play.
+  var ehNavegadorDeApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/i.test(navigator.userAgent);
+  var pelaIntencao = 'intent://d/' + codigo + (lingua ? '?i=' + lingua : '') +
+    '#Intent;scheme=milim;package=com.lippegames.milim;S.browser_fallback_url=' +
+    encodeURIComponent('https://play.google.com/store/apps/details?id=com.lippegames.milim') + ';end';
+  document.getElementById('abrir').href = ehAndroid ? pelaIntencao : atalho;
   comDesafio.classList.remove('escondido');
 
   // NO IPHONE, "NAO ABRIU?" (10/12/2026, escolha do Philippe: 7.a). Sem o
@@ -583,8 +609,15 @@
   // SO NO ANDROID (10/12/2026, escolha do Philippe: 7.a). No computador o
   // navegador mostrava uma tela de erro ("nao foi possivel abrir"); la,
   // e no iPhone, o milim:// so abre pelo botao ABRIR NO MILIM.
-  var ehAndroid = /Android/i.test(navigator.userAgent);
-  if (ehAndroid) {
+  // Dentro do Instagram, do Facebook e de outros apps (navegador embutido),
+  // nao tenta sozinho: la o milim:// sem o jogo vira tela de erro. Fica so
+  // o botao ABRIR NO MILIM (revisao pre-AAB 7.3).
+  // E so no Chrome de verdade, que ignora em silencio o milim:// sem o
+  // jogo; TikTok, X, Telegram, Samsung Internet, Firefox e outros podem
+  // mostrar erro (revisao do Antigravity, 7.3).
+  var ehChromeDeVerdade = /Chrome\/\d/.test(navigator.userAgent) &&
+    !/SamsungBrowser|EdgA|OPR\/|YaBrowser|UCBrowser|Firefox|musical_ly|Bytedance|TikTok|Twitter|Telegram|Snapchat/i.test(navigator.userAgent);
+  if (ehAndroid && !ehNavegadorDeApp && ehChromeDeVerdade) {
     window.setTimeout(function () {
       window.location.href = atalho;
     }, 400);
