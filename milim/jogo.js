@@ -276,12 +276,15 @@
     // O mesmo embaralhador do jogo. A conta cabe com folga no numero do
     // JavaScript (exato ate 2^53) por milhares de anos.
     var posicao = Math.abs(dia * 2654435761 + TAMANHO * 7919) % lista.length;
-    if (!contaAntiga && banco.lingua === 'es' && dia >= CORTE_DO_ESPANHOL)
-      posicao = posicaoEmbaralhada(dia - CORTE_DO_ESPANHOL, TAMANHO, lista.length);
+    var embaralhada = !contaAntiga && banco.lingua === 'es' && dia >= CORTE_DO_ESPANHOL;
+    if (embaralhada) posicao = posicaoEmbaralhada(dia - CORTE_DO_ESPANHOL, TAMANHO, lista.length);
 
     if (banco.temReservadas) {
       for (var andou = 0; andou < lista.length; andou++) {
-        var candidata = lista[(posicao + andou) % lista.length];
+        // Na ordem embaralhada anda nela (BancoDePalavras.PalavraDoDia).
+        var candidata = embaralhada
+          ? lista[posicaoEmbaralhada(dia - CORTE_DO_ESPANHOL + andou, TAMANHO, lista.length)]
+          : lista[(posicao + andou) % lista.length];
         if (!reservada(banco, candidata, dia)) return candidata;
       }
     }
