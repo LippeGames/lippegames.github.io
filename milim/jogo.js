@@ -179,9 +179,10 @@
   //   AVIAO AVIÃO                             a palavra e, se mudar, a grafia com acento
   // Linhas com # sao comentario.
 
-  function lerBanco(texto) {
+  function lerBanco(texto, lingua) {
     var banco = {
-      respostas: [], aceitas: {}, acentos: {}, marcadas: {}, reservadas: {}, temReservadas: false
+      respostas: [], aceitas: {}, acentos: {}, marcadas: {}, reservadas: {}, temReservadas: false,
+      lingua: lingua || ''
     };
     var parte = '';
     var linhas = String(texto || '').split('\n');
@@ -234,8 +235,39 @@
     return desde !== undefined && dia >= desde;
   }
 
+  /**
+   * BancoDePalavras.CorteDoEspanhol (01/01/2027, contado desde 01/01/2020):
+   * dali em diante a palavra do dia em espanhol sai de uma ordem embaralhada
+   * fixa, a mesma do jogo (7.4).
+   */
+  var CORTE_DO_ESPANHOL = 2557;
+  var ordensEmbaralhadas = {};
+
+  /** BancoDePalavras.PosicaoEmbaralhada: o mesmo xorshift de 32 bits do jogo. */
+  function posicaoEmbaralhada(diaDaOrdem, tamanho, quantas) {
+    if (quantas <= 0) return 0;
+    var chave = tamanho + ':' + quantas;
+    var ordem = ordensEmbaralhadas[chave];
+    if (!ordem) {
+      ordem = [];
+      for (var i = 0; i < quantas; i++) ordem.push(i);
+      var estado = (0x9E3779B9 ^ (tamanho * 7919)) >>> 0;
+      for (var k = quantas - 1; k > 0; k--) {
+        estado = (estado ^ (estado << 13)) >>> 0;
+        estado = (estado ^ (estado >>> 17)) >>> 0;
+        estado = (estado ^ (estado << 5)) >>> 0;
+        var j = estado % (k + 1);
+        var troca = ordem[k]; ordem[k] = ordem[j]; ordem[j] = troca;
+      }
+      ordensEmbaralhadas[chave] = ordem;
+    }
+    var volta = diaDaOrdem % quantas;
+    if (volta < 0) volta += quantas;
+    return ordem[volta];
+  }
+
   /** BancoDePalavras.PalavraDoDia, com o dia contado desde 01/01/2020. */
-  function palavraDoDia(banco, dia) {
+  function palavraDoDia(banco, dia, contaAntiga) {
     var lista = banco.respostas;
     if (!lista.length) return '';
     var marcada = banco.marcadas[dia];
@@ -244,6 +276,8 @@
     // O mesmo embaralhador do jogo. A conta cabe com folga no numero do
     // JavaScript (exato ate 2^53) por milhares de anos.
     var posicao = Math.abs(dia * 2654435761 + TAMANHO * 7919) % lista.length;
+    if (!contaAntiga && banco.lingua === 'es' && dia >= CORTE_DO_ESPANHOL)
+      posicao = posicaoEmbaralhada(dia - CORTE_DO_ESPANHOL, TAMANHO, lista.length);
 
     if (banco.temReservadas) {
       for (var andou = 0; andou < lista.length; andou++) {
@@ -254,8 +288,8 @@
     return lista[posicao];
   }
 
-  function palavrasDoDia(banco, dia) {
-    var primeira = palavraDoDia(banco, dia);
+  function palavrasDoDia(banco, dia, contaAntiga) {
+    var primeira = palavraDoDia(banco, dia, contaAntiga);
     if (!primeira) return [];
     return banco.marcadas[dia] || [primeira];
   }
@@ -270,9 +304,11 @@
 
     // As palavras do dia de 30 dias antes ate 30 dias depois da semana
     // (EhDeAlgumDiaDaSemana, FolgaDaSemana = 30).
+    // Semana que comecou antes do corte do espanhol: pela conta antiga.
+    var contaAntiga = segunda < CORTE_DO_ESPANHOL;
     var vizinhas = {};
     for (var passo = -30; passo < 7 + 30; passo++) {
-      var doDia = palavrasDoDia(banco, segunda + passo);
+      var doDia = palavrasDoDia(banco, segunda + passo, contaAntiga);
       for (var k = 0; k < doDia.length; k++) vizinhas[doDia[k]] = true;
     }
 
@@ -529,7 +565,7 @@
     var espera = new Promise(function (resolver) { window.setTimeout(function () { resolver(null); }, 8000); });
     var pedido = window.fetch(ARQUIVO)
       .then(function (resposta) { return resposta.ok ? resposta.text() : null; })
-      .then(function (texto) { return texto ? lerBanco(texto) : null; })
+      .then(function (texto) { return texto ? lerBanco(texto, lingua) : null; })
       .catch(function () { return null; });
     return Promise.race([pedido, espera]);
   }
