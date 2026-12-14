@@ -2,6 +2,16 @@
   "itens": [
     {
       "tipo": "versao",
+      "data": "2026-12-13",
+      "versao": "7.4",
+      "pt": "O Ranking Mundial ganhou visual novo, todo ilustrado, e os ícones das medalhas ficaram maiores e mais fáceis de ver. Atualize o jogo para conferir!",
+      "en": "The World Leaderboard has a brand-new illustrated look, and the medal icons are bigger and easier to see. Update the game to check it out!",
+      "es": "La Clasificación mundial tiene un aspecto nuevo, todo ilustrado, y los íconos de las medallas son más grandes y fáciles de ver. ¡Actualiza el juego para verlo!",
+      "tr": "Dünya Sıralaması yepyeni, çizimli bir görünüme kavuştu; madalya simgeleri de daha büyük ve daha kolay görünüyor. Görmek için oyunu güncelle!",
+      "zh": "世界排行榜换上了全新的插画外观，奖牌图标也更大、更清晰。更新游戏即可查看！"
+    },
+    {
+      "tipo": "versao",
       "data": "2026-12-11",
       "versao": "7.3",
       "pt": "Chegou o Ranking Mundial! Veja os melhores no geral, por língua e da semana, e toque num jogador para ver as medalhas. E tem Meta da semana: jogue a palavra do dia em 5 dias da semana e ganhe medalhas novas. Atualize o jogo para entrar!",
