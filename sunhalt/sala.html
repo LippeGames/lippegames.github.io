@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sunhalt &middot; Room invite</title>
+<meta name="description" content="A friend is inviting you to play Sunhalt.">
+<!--
+  Pagina do convite de amigo do Sunhalt. Abre o jogo ja na sala: sala.html?c=CODIGO
+  Endereco: https://lippegames.github.io/sunhalt/sala.html  (o jogo aponta para ele em jogo.json)
+  O original mora no projeto, em Docs/loja/sala.html. Quando o jogo estiver na Play, por o endereco em LOJA.
+  Nao guarda nem manda nada: o codigo so e lido aqui, no proprio celular.
+-->
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; padding:24px 16px; background:#161b2e; color:#fff; text-align:center;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; display:flex; align-items:center; justify-content:center; }
+  main { width:100%; max-width:440px; background:#222a45; border:2px solid #f3c15a; border-radius:16px; padding:28px 20px; }
+  h1 { margin:0 0 8px; font-size:30px; letter-spacing:3px; color:#f3c15a; }
+  p { color:#c9cfe2; font-size:16px; line-height:1.5; margin:8px 0; }
+  #codigo { font-size:44px; font-weight:700; letter-spacing:8px; color:#fff; margin:12px 0 20px; user-select:all; }
+  a.abrir { display:block; padding:18px; border-radius:12px; background:#1f7a4a; color:#fff; font-size:20px; font-weight:700; text-decoration:none; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SUNHALT</h1>
+  <p id="chama"></p>
+  <div id="codigo" hidden></div>
+  <a id="abrir" class="abrir" hidden></a>
+  <p id="ajuda"></p>
+</main>
+<script>
+  var LOJA = "";
+  var frases = {
+    en: ["A friend is inviting you to play.", "Open the game", "If it does not open, start Sunhalt, tap Friends and type this code.", "This invite has no room code. Ask your friend to send it again."],
+    pt: ["Um amigo está chamando você para jogar.", "Abrir o jogo", "Se não abrir, entre no Sunhalt, toque em Amigos e digite este código.", "Este convite está sem o código da sala. Peça para o seu amigo mandar de novo."],
+    es: ["Un amigo te invita a jugar.", "Abrir el juego", "Si no se abre, entra en Sunhalt, toca Friends y escribe este código.", "Esta invitación no tiene el código de la sala. Pídele a tu amigo que la envíe otra vez."]
+  };
+  var lingua = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (!frases[lingua]) lingua = "en";
+  document.documentElement.lang = lingua;
+  var f = frases[lingua];
+  var achado = /[?&]c=([A-Za-z0-9]{6})(?![A-Za-z0-9])/.exec(location.search);
+  function por(id, texto) { var e = document.getElementById(id); e.textContent = texto; e.hidden = false; return e; }
+  if (achado) {
+    var codigo = achado[1].toUpperCase();
+    por("chama", f[0]);
+    por("codigo", codigo);
+    por("ajuda", f[2]);
+    var android = /Android/i.test(navigator.userAgent);
+    por("abrir", f[1]).href = android
+      ? "intent://sala?c=" + codigo + "#Intent;scheme=sunhalt;package=com.lippegames.sunhalt;" + (LOJA ? "S.browser_fallback_url=" + encodeURIComponent(LOJA) + ";" : "") + "end"
+      : "sunhalt://sala?c=" + codigo;
+  } else por("chama", f[3]);
+</script>
+</body>
+</html>
