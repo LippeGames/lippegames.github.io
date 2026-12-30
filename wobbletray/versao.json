@@ -1,0 +1,6 @@
+{
+  "anunciosDepoisDeQuantosTurnos": 3,
+  "anunciosACadaQuantosTurnos": 2,
+  "anunciosSegundosEntreUmEOutro": 120,
+  "convitePremiumDepoisDoAnuncio": 3
+}
