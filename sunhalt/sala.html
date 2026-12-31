@@ -9,7 +9,7 @@
 <!--
   Pagina do convite de amigo do Sunhalt. Abre o jogo ja na sala: sala.html?c=CODIGO
   Endereco: https://lippegames.github.io/sunhalt/sala.html  (o jogo aponta para ele em jogo.json)
-  O original mora no projeto, em Docs/loja/sala.html. Quando o jogo estiver na Play, por o endereco em LOJA.
+  O original mora no projeto, em Docs/loja/sala.html. Quem nao tem o jogo, no Android, vai para a loja (LOJA).
   Nao guarda nem manda nada: o codigo so e lido aqui, no proprio celular.
 -->
 <style>
@@ -33,11 +33,11 @@
   <p id="ajuda"></p>
 </main>
 <script>
-  var LOJA = "";
+  var LOJA = "https://play.google.com/store/apps/details?id=com.lippegames.sunhalt";
   var frases = {
     en: ["A friend is inviting you to play.", "Open the game", "If it does not open, start Sunhalt, tap Friends and type this code.", "This invite has no room code. Ask your friend to send it again."],
     pt: ["Um amigo está chamando você para jogar.", "Abrir o jogo", "Se não abrir, entre no Sunhalt, toque em Amigos e digite este código.", "Este convite está sem o código da sala. Peça para o seu amigo mandar de novo."],
-    es: ["Un amigo te invita a jugar.", "Abrir el juego", "Si no se abre, entra en Sunhalt, toca Friends y escribe este código.", "Esta invitación no tiene el código de la sala. Pídele a tu amigo que la envíe otra vez."]
+    es: ["Un amigo te invita a jugar.", "Abrir el juego", "Si no se abre, entra en Sunhalt, toca Amigos (o Friends) y escribe este código.", "Esta invitación no tiene el código de la sala. Pídele a tu amigo que la envíe otra vez."]
   };
   var lingua = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (!frases[lingua]) lingua = "en";
