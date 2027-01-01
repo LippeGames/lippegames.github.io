@@ -1,6 +1,7 @@
 {
   "anunciosAPartirDaFase": 7,
   "anunciosACadaQuantasFases": 2,
-  "anunciosSegundosEntreUmEOutro": 120,
+  "anunciosSegundosEntreUmEOutro": 90,
+  "anunciosIntervaloEmSegundos": 60,
   "convitePremiumDepoisDoAnuncio": 3
 }
