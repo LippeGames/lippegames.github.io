@@ -1,7 +1,8 @@
 {
-    "versao": "0.0",
-    "pagina": "https://lippegames.github.io/sarrafo/",
+    "versao": "0.58",
+    "pagina": "https://play.google.com/store/apps/details?id=com.lippegames.sarrafo",
     "novidades": "",
     "anuncios": true,
-    "anunciosACadaQuantasPartidas": 2
+    "anunciosACadaQuantasPartidas": 2,
+    "anunciosSegundosEntreTelas": 60
 }
