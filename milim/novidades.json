@@ -2,6 +2,17 @@
   "itens": [
     {
       "tipo": "versao",
+      "data": "2027-01-01",
+      "versao": "7.6",
+      "pt": "O lobby ficou mais limpo e o jogo ganhou ícone novo. As salas de Jogar com Amigos estão mais firmes: dá para sair e voltar na hora. Errou a última tentativa? Veja um vídeo e tente mais 1 vez. A Torre do Milim ganhou o ranking da semana, e nos eventos um vídeo dá uma dica. Atualize o jogo! No iPhone, chega em breve.",
+      "en": "The lobby is cleaner and the game has a new icon. Play with Friends rooms are more reliable: you can leave and come back right away. No guesses left? Watch a video for 1 more try. Milim's Tower now has a weekly leaderboard, and in events a video gives you a hint. Update the game! Coming soon to iPhone.",
+      "es": "El lobby está más limpio y el juego estrena icono. Las salas de Jugar con Amigos son más estables: puedes salir y volver al instante. ¿Sin intentos? Mira un video y prueba 1 vez más. La Torre de Milim ya tiene clasificación semanal, y en los eventos un video te da una pista. ¡Actualiza el juego! En iPhone, llega pronto.",
+      "tr": "Lobi daha sade ve oyunun yeni bir simgesi var. Arkadaşlarla oyun odaları daha sağlam: çıkıp hemen geri dönebilirsin. Tahmin hakkın mı bitti? Video izle, 1 kez daha dene. Milim Kulesi'nin artık haftalık sıralaması var, etkinliklerde de bir video ipucu verir. Oyunu güncelle! iPhone'a yakında geliyor.",
+      "zh": "大厅更简洁，游戏换上了新图标。和好友一起玩的房间更稳定，退出后可以马上回来。机会用完了？看视频再猜 1 次。Milim之塔新增本周排行榜，在活动中看视频还能获得提示。快更新游戏吧！iPhone 版即将推出。",
+      "zht": "大廳更簡潔，遊戲換上了新圖示。和好友一起玩的房間更穩定，退出後可以馬上回來。機會用完了？看影片再猜 1 次。Milim之塔新增本週排行榜，在活動中看影片還能獲得提示。快更新遊戲吧！iPhone 版即將推出。"
+    },
+    {
+      "tipo": "versao",
       "data": "2026-12-31",
       "versao": "7.5",
       "pt": "Chegaram 5 eventos: Teclado Congelado, Palavra Fugitiva, Cofre de Moedas, O Impostor e Torre do Milim, cada um com a sua medalha! E o jogo agora fala chinês tradicional. Atualize o jogo e toque em EVENTO no lobby. No iPhone, chega em breve.",
