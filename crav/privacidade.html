@@ -18,6 +18,10 @@
   conta, lista de amigos e placar de mapas vencidos).
   26/12/2026 (conversa do Crav): dados que o componente de compras da Unity
   recebe (o pacote coleta desde a versao 5.4; vale para a 1.0.1 em diante).
+  31/12/2026 (conversa do Crav): versao 1.0.2 - estatisticas de uso (Firebase),
+  chave "Estatisticas", avisos depois da 1a partida, arquivo de ritmo no site.
+  01/01/2027 (conversa do Crav): Game Center no iPhone (placar e conquistas).
+  PUBLICAR SO JUNTO COM A 1.0.2, com a data do dia no topo (3 linguas).
   Mudou o que o jogo coleta (LevelPlay/AdMob, Play Games, compras...)? Atualizar
   aqui E a data no topo.
 -->
@@ -41,13 +45,13 @@
 <body>
 <main>
   <h1>Política de Privacidade — Crav</h1>
-  <p class="data">Última atualização: 26 de dezembro de 2026</p>
+  <p class="data">Última atualização: 2 de janeiro de 2027</p>
 
   <p>
     Esta política explica quais dados o jogo <strong>Crav</strong> (aplicativo
     para Android e iPhone, <strong>com.lippestudios.crav</strong>), da <strong>Lippe Studios</strong>,
-    usa, para quê, com quem eles são compartilhados e como você pode pedir que
-    sejam apagados.
+    usa, para quê, com quem eles são compartilhados e como você pode
+    apagá-los.
   </p>
   <p><a href="#english"><strong>Privacy policy in English</strong></a> · <a href="#espanol"><strong>Política de privacidad en español</strong></a></p>
 
@@ -57,8 +61,12 @@
       <strong>Progresso, guardado só no celular:</strong> os mundos e mapas
       concluídos, o nome e o avatar que você escolhe, o idioma, as
       configurações (música, som e vibração), as moedas e melhorias e a sua
-      resposta sobre anúncios. Esses dados <strong>não saem do aparelho</strong>:
-      o Crav não tem conta, servidor nem save na nuvem.
+      resposta sobre anúncios. Esses dados <strong>ficam no aparelho</strong>:
+      o Crav não tem conta, servidor nem save na nuvem. Só saem o número de mapas
+      vencidos e as conquistas, para o Play Games (Android) ou o Game Center
+      (iPhone), o que está explicado em
+      Estatísticas de uso e, se o backup do seu aparelho estiver ligado, a cópia
+      que o Google ou a Apple guarda na sua conta.
     </li>
     <li>
       <strong>Anúncios (Unity LevelPlay):</strong> o jogo mostra anúncios em tela
@@ -75,15 +83,15 @@
       publicidade nas configurações do Android.
       <br><strong>No iPhone:</strong> o identificador de publicidade da Apple
       (IDFA) só é usado se você permitir no aviso de rastreio que o iPhone
-      mostra na primeira vez que o jogo abre. Dá para mudar em
+      mostra depois da sua primeira partida. Dá para mudar em
       <em>Ajustes › Privacidade e Segurança › Rastreamento</em>.
       <br><strong>Anúncios personalizados:</strong> onde a lei exige (por
       exemplo, na Europa, no Reino Unido, na Suíça e em alguns estados dos
       EUA), o jogo mostra antes o aviso de consentimento do Google, e os
       anúncios só são personalizados se você aceitar. Nos outros lugares, o
       jogo pergunta se os anúncios podem ser personalizados para você (no
-      iPhone, essa pergunta não aparece se você já permitiu o rastreio no aviso
-      da Apple). Dá para mudar a escolha no botão <strong>Privacidade</strong>
+      iPhone, essa pergunta não aparece se você já respondeu ao aviso de rastreio
+      da Apple). Dá para mudar a escolha no botão <strong>Anúncios</strong>
       das <strong>Configurações</strong> do jogo. No iPhone, se você recusou o
       rastreio e não está numa região com o aviso do Google, esse botão não
       aparece: a escolha fica em
@@ -102,6 +110,37 @@
       relatórios de vendas.
     </li>
     <li>
+      <strong>Estatísticas de uso (Google Firebase Analytics):</strong> para
+      saber onde o jogo está difícil e o que melhorar, o Crav conta quais mapas
+      você começa, vence ou perde (e em qual onda), quais anúncios você vê, se
+      tocou no Premium e se voltou no dia seguinte. O Firebase, do Google,
+      acrescenta sozinho um código da instalação, as vezes que o jogo foi aberto
+      e por quanto tempo, o modelo do aparelho, o sistema, o idioma, a versão do
+      jogo, as compras feitas nele e a região aproximada, tirada do endereço IP.
+      O seu nome no jogo, o avatar e a conta do Play Games ou do Game Center <strong>não</strong>
+      vão nessas estatísticas. O identificador de publicidade só entra nelas se
+      você aceitou anúncios personalizados (e, no iPhone, permitiu o rastreio).
+      <br><strong>Ligar e desligar:</strong> a chave
+      <strong>Estatísticas</strong> fica nas <strong>Configurações</strong> do
+      jogo. <strong>No iPhone</strong>, em todos os países, ela começa
+      <strong>desligada</strong>: o jogo pergunta uma vez, depois da sua primeira
+      partida, e nada é medido sem o seu &ldquo;sim&rdquo;.
+      <strong>No Android</strong>, na Europa (incluindo o Reino Unido e a Suíça)
+      ela também começa desligada, e nada é medido se você não ligar; nos outros
+      lugares ela liga sozinha depois que o Google confirma que ali não é Europa. Se
+      você nunca mexeu na chave, a cada abertura o jogo confere de novo (se ele não responder, vale a última
+      resposta dele); até lá, o que o jogo conta fica só na memória do aparelho, e
+      é enviado apenas se ali não for Europa (senão, é descartado). Aceitar os anúncios não liga as estatísticas, e
+      você pode mudar de ideia quando quiser.
+    </li>
+    <li>
+      <strong>Arquivo de ajustes no nosso site:</strong> ao abrir, o jogo lê um
+      pequeno arquivo em <em>lippegames.github.io</em> que diz de quantas em
+      quantas partidas aparece um anúncio. Ele só baixa o arquivo e não envia
+      dados seus; como em qualquer página da internet, quem hospeda o site
+      (GitHub) recebe o endereço IP do aparelho.
+    </li>
+    <li>
       <strong>Google Play Games (só no Android):</strong> ao abrir, o jogo entra
       automaticamente com a sua conta do Google Play Games, se você usa uma no
       aparelho. O Google passa ao jogo o identificador e o nome da sua conta
@@ -109,27 +148,37 @@
       trocar ou apagar no Perfil). Se você tocar em <strong>Amigos</strong> e
       permitir, o jogo mostra quais amigos do Play Games também jogam Crav. O
       jogo envia ao <strong>placar</strong> do Play Games quantos mapas você já
-      venceu; o placar e o seu perfil do Play Games podem aparecer para outros
+      venceu, e também as <strong>conquistas</strong> que você ganhou; o placar e o seu perfil do Play Games podem aparecer para outros
       jogadores, conforme as configurações de privacidade do Play Games. Esses
       dados ficam com o Google; nós não os guardamos. Sem conta do Play Games,
       nada disso acontece e o jogo funciona igual.
+    </li>
+    <li>
+      <strong>Game Center (só no iPhone):</strong> o jogo só entra no Game Center
+      da Apple quando você toca em <strong>Placar</strong> ou
+      <strong>Conquistas</strong> no Perfil; depois disso, entra sozinho ao abrir. O jogo
+      envia ao Game Center quantos mapas você já venceu e as conquistas que você
+      ganhou, e não lê o seu nome nem os seus amigos de lá. O placar e o seu perfil
+      do Game Center podem aparecer para outros jogadores, conforme os Ajustes do
+      iPhone. Esses dados ficam com a Apple; nós não os guardamos. Sem o Game
+      Center, o jogo funciona igual.
     </li>
   </ul>
 
   <h2>2. O que o jogo não coleta</h2>
   <p>
-    O próprio Crav não tem partidas online (o Play Games só mostra amigos e o
-    placar) e não nos envia análise de uso nem
-    relatório de falhas. As redes de anúncio da seção 1 podem coletar, nos
+    O próprio Crav não tem partidas online (o Play Games e o Game Center só mostram amigos,
+    placar e conquistas) e não nos envia relatório de falhas. As redes de anúncio da seção 1 podem coletar, nos
     componentes delas, dados de diagnóstico (falhas e desempenho) e de
     interação com os anúncios. O jogo não pede acesso à sua localização (GPS),
     contatos, fotos, arquivos, câmera ou microfone. As permissões do Android
-    que aparecem são para a internet e o estado da rede (anúncios), a
-    vibração do jogo, o identificador de publicidade (AD_ID) e as ferramentas de
+    que aparecem são para a internet e o estado da rede e da conexão do
+    telefone (anúncios), a compra na loja, a origem da instalação
+    (estatísticas), a vibração do jogo, o identificador de publicidade (AD_ID) e as ferramentas de
     publicidade do Android (Topics e Attribution). As outras (manter o
     aparelho acordado, iniciar depois de reiniciar e serviço em primeiro
-    plano) vêm das bibliotecas de anúncios da Unity e do Google e não coletam dados
-    pessoais. No iPhone, a única permissão pedida é o aviso de rastreio
+    plano) vêm das bibliotecas de anúncios e de estatísticas da Unity e do
+    Google e, sozinhas, não coletam dados pessoais. No iPhone, a única permissão pedida é o aviso de rastreio
     descrito acima.
   </p>
 
@@ -138,6 +187,8 @@
     <li>Fazer o jogo funcionar e lembrar o seu progresso no celular.</li>
     <li>Mostrar anúncios.</li>
     <li>Conferir a compra Premium com a loja.</li>
+    <li>Entender como o jogo é jogado, para melhorá-lo (estatísticas de uso).</li>
+    <li>Mostrar o placar e as conquistas (Play Games ou Game Center).</li>
   </ul>
   <p>Nós <strong>não vendemos</strong> os seus dados.</p>
 
@@ -147,27 +198,56 @@
       <strong>Unity Technologies</strong> (anúncios: Unity LevelPlay, Unity Ads e ironSource; e o componente de compras) —
       <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">política de privacidade da Unity</a>.
     </li>
-    <li><strong>Google</strong> (anúncios do Google AdMob e o aviso de consentimento na Europa) —
+    <li><strong>Google</strong> (anúncios do Google AdMob e o aviso de consentimento) —
       <a href="https://policies.google.com/privacy">política de privacidade do Google</a> e
       <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de apps parceiros</a>.</li>
-    <li><strong>Google</strong> (Google Play, de onde o jogo é baixado no Android, a compra Premium e o Google Play Games: conta, amigos e placar) —
+    <li><strong>Google</strong> (Google Play, de onde o jogo é baixado no Android, a compra Premium e o Google Play Games: conta, amigos, placar e conquistas) —
       <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.</li>
-    <li><strong>Apple</strong> (App Store, de onde o jogo é baixado no iPhone, e a compra Premium) —
+    <li><strong>Google</strong> (Firebase Analytics, as estatísticas de uso) —
+      <a href="https://firebase.google.com/support/privacy">privacidade no Firebase</a>.</li>
+    <li><strong>GitHub</strong> (hospeda o nosso site e o arquivo de ajustes) —
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>.</li>
+    <li><strong>Apple</strong> (App Store, de onde o jogo é baixado no iPhone, a compra Premium e o Game Center: placar e conquistas) —
       <a href="https://www.apple.com/legal/privacy/">política de privacidade da Apple</a>.</li>
   </ul>
 
   <h2>5. Como apagar os seus dados</h2>
   <div class="caixa">
-    <p>Os dados do jogo ficam só no seu celular e são apagados quando você
+    <p>Os dados do jogo ficam só no seu celular. Para apagá-los, abra as
+      <strong>Configurações</strong> do jogo e toque em
+      <strong>Apagar meus dados</strong>: saem o progresso, as moedas, as
+      melhorias, o perfil e as escolhas de privacidade, e o código da instalação
+      das estatísticas é trocado. Ficam só a língua, a música, o som, a vibração, a marca
+      da compra Premium, o seu &ldquo;não&rdquo; às estatísticas (se você o deu) e
+      a anotação de que os dados foram apagados. A resposta que você deu no aviso
+      de anúncios do Google também fica: o jogo não pode apagá-la, mas você pode
+      mudá-la em Anúncios, nas Configurações. Depois disso o jogo volta ao começo e pergunta a
+      privacidade dos anúncios de novo (menos no iPhone em que você recusou o
+      rastreio) e, no iPhone, também as estatísticas, se você não tinha dito
+      &ldquo;não&rdquo;; apagar nunca liga as estatísticas de quem
+      as tinha desligado. Eles também saem quando você
       <strong>desinstala o Crav</strong> (ou limpa os dados do aplicativo nas
-      configurações do Android). Nós não guardamos nenhuma cópia. O registro
+      configurações do Android). Se o backup do aparelho estiver ligado, o Google
+      ou a Apple pode guardar uma cópia e devolvê-la quando você reinstalar; para
+      apagá-la, apague o backup nas configurações do aparelho. Nós não guardamos nenhuma cópia do seu progresso. O registro
       da compra Premium fica com o Google Play ou a App Store; reinstalando, é
       só tocar em <strong>Restaurar compras</strong> no jogo. Para apagar os dados
       da compra que ficam com a Unity, escreva para o e-mail abaixo e nós
       encaminhamos o pedido a ela. Os dados do Google
-      Play Games (perfil, amigos e placar) ficam com o Google: dá para vê-los e
+      Play Games (perfil, amigos, placar e conquistas) ficam com o Google: dá para vê-los e
       apagá-los no app ou nas configurações do Play Games, incluindo apagar o
-      seu perfil do Play Games.</p>
+      seu perfil do Play Games. Os do Game Center (placar e conquistas) ficam com a
+      Apple, e você cuida deles nos Ajustes do iPhone, em Game Center.</p>
+    <p>Para parar as estatísticas de uso, desligue
+      <strong>Estatísticas</strong> nas Configurações do jogo: a contagem para na
+      hora e o código da instalação é apagado do aparelho. O que já foi contado
+      continua no Google, sem o seu nome, até acabar o prazo de guarda do Firebase,
+      mesmo depois de Apagar meus dados. Como esses registros não têm nome nem
+      conta, pode não ser possível saber quais são os seus; se quiser pedir,
+      escreva para o e-mail abaixo.</p>
+    <p>No iPhone, para denunciar um anúncio impróprio, abra as Configurações do
+      jogo e toque em <strong>Denunciar anúncio</strong>: abre um e-mail para nós,
+      e você escolhe o que escrever.</p>
     <p>Os dados de anúncios ficam com as redes de anúncio: com a Unity
       (Unity LevelPlay, Unity Ads e ironSource), pelas regras da
       <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">política de privacidade da Unity</a>,
@@ -205,7 +285,7 @@
   <hr>
   <section id="english" lang="en">
   <h1>Privacy Policy — Crav (English)</h1>
-  <p class="data">Last updated: December 26, 2026</p>
+  <p class="data">Last updated: January 2, 2027</p>
   <p>This policy explains what data the game <strong>Crav</strong> (Android and
     iPhone app <strong>com.lippestudios.crav</strong>), by <strong>Lippe Studios</strong>, uses,
     what for, who it is shared with and how you can delete it.</p>
@@ -215,8 +295,11 @@
     <li><strong>Progress, stored only on your phone:</strong> completed worlds
       and maps, the name and avatar you choose, language, settings (music,
       sound and vibration), coins and upgrades, and your answer about ads. This data
-      <strong>never leaves your device</strong>: Crav has no account, server or
-      cloud save.</li>
+      <strong>stays on your device</strong>: Crav has no account, server or
+      cloud save. The only things that leave it are the number of maps beaten and
+      the achievements, for Play Games (Android) or Game Center (iPhone), what is explained under Usage statistics
+      and, if your device's backup is on, the copy Google or Apple keeps in your
+      account.</li>
     <li><strong>Ads (Unity LevelPlay):</strong> the game shows full-screen ads and
       videos you choose to watch for a reward. Ads are handled by
       <strong>Unity LevelPlay</strong> (Unity Technologies), which picks, for
@@ -229,15 +312,15 @@
       (whether you watched to the end, whether you tapped). You can reset or
       turn off the advertising ID in Android settings.
       <br><strong>On iPhone:</strong> Apple's advertising identifier (IDFA) is
-      only used if you allow it in the tracking prompt the iPhone shows the
-      first time the game opens. You can change it in
+      only used if you allow it in the tracking prompt the iPhone shows after
+      your first match. You can change it in
       <em>Settings › Privacy &amp; Security › Tracking</em>.
       <br><strong>Personalized ads:</strong> where the law requires it (for
       example in Europe, the UK, Switzerland and some US states), the game
       first shows Google's consent message, and ads are personalized only if
       you agree. Elsewhere, the game asks whether ads may be personalized for
-      you (on iPhone, this question does not appear if you already allowed
-      tracking in Apple's prompt). You can change your choice with the
+      you (on iPhone, this question does not appear if you already answered
+      Apple's tracking prompt). You can change your choice with the
       <strong>Ads privacy</strong> button in the game's <strong>Settings</strong>.
       On iPhone, if you declined tracking and are not in a region with
       Google's message, that button does not appear: the choice is in
@@ -252,6 +335,34 @@
       transaction), installation and session identifiers, device model, system,
       language and approximate country, to run the purchase service and for
       sales reports.</li>
+    <li><strong>Usage statistics (Google Firebase Analytics):</strong> to learn
+      where the game is too hard and what to improve, Crav counts which maps you
+      start, win or lose (and on which wave), which ads you see, whether you
+      tapped Premium and whether you came back the next day. Firebase, from
+      Google, adds on its own an installation code, how often and for how long
+      the game was open, the device model, system, language, game version,
+      purchases made in the game and the approximate region derived from the IP
+      address. Your in-game name, avatar and Play Games or Game Center account are
+      <strong>not</strong> part of these statistics. The advertising ID is
+      included only if you agreed to personalized ads (and, on iPhone, allowed
+      tracking).
+      <br><strong>Turning it on and off:</strong> the <strong>Usage stats</strong>
+      switch is in the game's <strong>Settings</strong>. <strong>On
+      iPhone</strong>, in every country, it starts <strong>off</strong>: the game
+      asks once, after your first match, and nothing is measured without your
+      &ldquo;yes&rdquo;. <strong>On Android</strong>, in Europe (including the UK
+      and Switzerland) it also starts off, and nothing is measured unless you turn
+      it on; elsewhere it turns on by itself after Google confirms that you are not
+      in Europe. If you have never used the switch, each time the game opens it checks again (if Google does not
+      answer, its last answer applies); until then, what the game counts stays only
+      in the device's memory and is sent only if you are not in Europe (otherwise
+      it is discarded). Agreeing to ads does not turn statistics on,
+      and you can change your mind at any time.</li>
+    <li><strong>Settings file on our site:</strong> when it opens, the game reads
+      a small file at <em>lippegames.github.io</em> that says how many matches
+      there are between ads. It only downloads the file and sends none of your
+      data; as with any web page, the site's host (GitHub) receives the device's
+      IP address.</li>
     <li><strong>Google Play Games (Android only):</strong> when it opens, the game
       signs in automatically with your Google Play Games account, if you use one
       on the device. Google gives the game your Play Games account identifier and
@@ -259,23 +370,33 @@
       or clear it in the Profile). If you tap <strong>Friends</strong> and allow
       it, the game shows which of your Play Games friends also play Crav. The
       game sends the number of maps you have beaten to the Play Games
-      <strong>leaderboard</strong>; the leaderboard and your Play Games profile
+      <strong>leaderboard</strong>, and also the <strong>achievements</strong> you
+      earned; the leaderboard and your Play Games profile
       may be visible to other players, depending on your Play Games privacy
       settings. This data stays with Google; we do not keep it. Without a Play
       Games account none of this happens and the game works the same.</li>
+    <li><strong>Game Center (iPhone only):</strong> the game signs in with
+      Apple's Game Center only when you tap <strong>Leaderboard</strong> or
+      <strong>Achievements</strong> in the Profile; after that, it signs in on its own
+      when it opens. The game sends Game Center the number of maps you have beaten and
+      the achievements you earned, and does not read your name or friends there. The
+      leaderboard and your Game Center profile may be visible to other players,
+      depending on your iPhone Settings. This data stays with Apple; we do not keep
+      it. Without Game Center the game works the same.</li>
   </ul>
 
   <h2>2. What the game does not collect</h2>
-  <p>Crav itself has no online matches (Play Games only shows friends and the
-    leaderboard) and does not send us usage analytics
-    or crash reports. The ad networks in section 1 may collect, in their own
+  <p>Crav itself has no online matches (Play Games and Game Center only show friends, the
+    leaderboard and achievements) and does not send us crash reports. The ad networks in section 1 may collect, in their own
     components, diagnostic data (crashes and performance) and ad interaction
     data. The game does not ask for your location (GPS), contacts, photos, files,
-    camera or microphone. The Android permissions it lists are for internet
-    and network state (ads), the game's vibration, the advertising ID (AD_ID) and
+    camera or microphone. The Android permissions it lists are for internet,
+    network state and basic phone connection state (ads), the store purchase,
+    the install source (statistics), the game's vibration, the advertising ID (AD_ID) and
     Android's advertising tools (Topics and Attribution). The others (keeping
     the device awake, starting after a reboot and a foreground service) come
-    from Unity and Google ad libraries and do not collect personal data. On
+    from Unity and Google ad and statistics libraries and do not collect
+    personal data by themselves. On
     iPhone, the only permission requested is the tracking prompt described
     above.</p>
 
@@ -284,6 +405,8 @@
     <li>Making the game work and remembering your progress on the phone.</li>
     <li>Showing ads.</li>
     <li>Checking the Premium purchase with the store.</li>
+    <li>Understanding how the game is played, to improve it (usage statistics).</li>
+    <li>Showing the leaderboard and achievements (Play Games or Game Center).</li>
   </ul>
   <p>We <strong>do not sell</strong> your data.</p>
 
@@ -291,27 +414,52 @@
   <ul>
     <li><strong>Unity Technologies</strong> (ads: Unity LevelPlay, Unity Ads and ironSource; and the purchasing component) —
       <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</li>
-    <li><strong>Google</strong> (Google AdMob ads and the consent message in Europe) —
+    <li><strong>Google</strong> (Google AdMob ads and the consent message) —
       <a href="https://policies.google.com/privacy">Google privacy policy</a> and
       <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>.</li>
-    <li><strong>Google</strong> (Google Play, where the game is downloaded on Android, the Premium purchase and Google Play Games: account, friends and leaderboard) —
+    <li><strong>Google</strong> (Google Play, where the game is downloaded on Android, the Premium purchase and Google Play Games: account, friends, leaderboard and achievements) —
       <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
-    <li><strong>Apple</strong> (App Store, where the game is downloaded on iPhone, and the Premium purchase) —
+    <li><strong>Google</strong> (Firebase Analytics, the usage statistics) —
+      <a href="https://firebase.google.com/support/privacy">privacy in Firebase</a>.</li>
+    <li><strong>GitHub</strong> (hosts our site and the settings file) —
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+    <li><strong>Apple</strong> (App Store, where the game is downloaded on iPhone, the Premium purchase and Game Center: leaderboard and achievements) —
       <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>.</li>
   </ul>
 
   <h2>5. How to delete your data</h2>
-  <p>The game's data lives only on your phone and is deleted when you
+  <p>The game's data lives only on your phone. To delete it, open the game's
+    <strong>Settings</strong> and tap <strong>Delete my data</strong>: your
+    progress, coins, upgrades, profile and privacy choices are deleted, and the
+    installation code used for statistics is replaced. Only the language, music,
+    sound and vibration settings, the Premium purchase mark, your &ldquo;no&rdquo; to
+    statistics (if you gave one) and a note that the data was deleted stay. The
+    answer you gave in Google's ad notice also stays: the game cannot delete it,
+    but you can change it under Ads privacy, in Settings. The game then
+    starts over and asks about ad privacy again (except on an iPhone where you
+    declined tracking) and, on iPhone, about statistics too, unless you had said
+    &ldquo;no&rdquo;; deleting never turns statistics
+    on for someone who had them off. The data is also deleted when you
     <strong>uninstall Crav</strong> (or clear the app's data in Android
-    settings). We keep no copy. The Premium purchase record stays with Google
+    settings). If your device's backup is on, Google or Apple may keep a copy and
+    restore it when you reinstall; to remove it, delete the backup in your device
+    settings. We keep no copy of your progress. To stop usage statistics, turn
+    off <strong>Usage stats</strong> in the game's Settings: counting stops at once
+    and the installation code is erased from the device. What was already
+    counted stays with Google, without your name, until Firebase's retention
+    period ends, even after Delete my data. Because these records carry no name
+    or account, we may not be able to tell which are yours; to ask, write to the
+    e-mail below. The Premium purchase record stays with Google
     Play or the App Store; after reinstalling, just tap
     <strong>Restore purchases</strong> in the game. To delete the purchase
     data held by Unity, write to the e-mail below and we will forward your
     request to them. Google Play Games data
-    (profile, friends and leaderboard) stays with Google: you can see and delete
+    (profile, friends, leaderboard and achievements) stays with Google: you can see and delete
     it in the Play Games app or settings, including deleting your Play Games
-    profile. Ad data stays with the ad
-    networks: with Unity (Unity LevelPlay, Unity Ads and ironSource), under the
+    profile. Game Center data (leaderboard and achievements) stays with Apple, and you
+    manage it in your iPhone's Settings, under Game Center. On iPhone, to report an inappropriate ad, open the game's Settings
+    and tap <strong>Report an ad</strong>: it opens an email to us and you choose
+    what to write. Ad data stays with the ad networks: with Unity (Unity LevelPlay, Unity Ads and ironSource), under the
     <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>,
     and with Google (Google AdMob), under the
     <a href="https://policies.google.com/privacy">Google privacy policy</a>.
@@ -339,18 +487,21 @@
   <hr>
   <section id="espanol" lang="es">
   <h1>Política de privacidad — Crav (Español)</h1>
-  <p class="data">Última actualización: 26 de diciembre de 2026</p>
+  <p class="data">Última actualización: 2 de enero de 2027</p>
   <p>Esta política explica qué datos usa el juego <strong>Crav</strong> (aplicación
     para Android y iPhone <strong>com.lippestudios.crav</strong>), de <strong>Lippe Studios</strong>,
-    para qué, con quién se comparten y cómo puedes pedir que se borren.</p>
+    para qué, con quién se comparten y cómo puedes borrarlos.</p>
 
   <h2>1. Los datos que usa el juego</h2>
   <ul>
     <li><strong>Progreso, guardado solo en tu teléfono:</strong> mundos y mapas
       completados, el nombre y el avatar que elijas, idioma, ajustes (música,
       sonido y vibración), monedas y mejoras, y tu respuesta sobre los anuncios.
-      Estos datos <strong>nunca salen de tu dispositivo</strong>: Crav no tiene
-      cuenta, servidor ni guardado en la nube.</li>
+      Estos datos <strong>se quedan en tu dispositivo</strong>: Crav no tiene
+      cuenta, servidor ni guardado en la nube. Solo salen el número de mapas
+      superados y los logros, para Play Games (Android) o Game Center (iPhone), lo que se explica en Estadísticas
+      de uso y, si la copia de seguridad de tu dispositivo está activada, la copia
+      que Google o Apple guarda en tu cuenta.</li>
     <li><strong>Anuncios (Unity LevelPlay):</strong> el juego muestra anuncios de
       pantalla completa y videos que eliges ver a cambio de un premio. Los
       anuncios los gestiona <strong>Unity LevelPlay</strong> (Unity Technologies),
@@ -365,15 +516,15 @@
       ajustes de Android.
       <br><strong>En iPhone:</strong> el identificador de publicidad de Apple
       (IDFA) solo se usa si lo permites en el aviso de rastreo que el iPhone
-      muestra la primera vez que abres el juego. Puedes cambiarlo en
+      muestra después de tu primera partida. Puedes cambiarlo en
       <em>Ajustes › Privacidad y seguridad › Rastreo</em>.
       <br><strong>Anuncios personalizados:</strong> donde la ley lo exige (por
       ejemplo en Europa, el Reino Unido, Suiza y algunos estados de EE. UU.),
       el juego muestra primero el mensaje de consentimiento de Google, y los
       anuncios solo se personalizan si aceptas. En otros lugares, el juego
       pregunta si los anuncios pueden personalizarse para ti (en iPhone, esta
-      pregunta no aparece si ya permitiste el rastreo en el aviso de Apple).
-      Puedes cambiar tu elección con el botón <strong>Privacidad</strong>
+      pregunta no aparece si ya respondiste al aviso de rastreo de Apple).
+      Puedes cambiar tu elección con el botón <strong>Anuncios</strong>
       en los <strong>Ajustes</strong> del juego. En iPhone,
       si rechazaste el rastreo y no estás en una región con el mensaje de
       Google, ese botón no aparece: la elección está en
@@ -389,6 +540,35 @@
       identificadores de instalación y de sesión, modelo del dispositivo,
       sistema, idioma y país aproximado, para que funcione el servicio de
       compras y para informes de ventas.</li>
+    <li><strong>Estadísticas de uso (Google Firebase Analytics):</strong> para
+      saber dónde el juego es demasiado difícil y qué mejorar, Crav cuenta qué
+      mapas empiezas, ganas o pierdes (y en qué oleada), qué anuncios ves, si
+      tocaste Premium y si volviste al día siguiente. Firebase, de Google, añade
+      por su cuenta un código de la instalación, cuántas veces y cuánto tiempo se
+      abrió el juego, el modelo del dispositivo, el sistema, el idioma, la versión
+      del juego, las compras hechas en él y la región aproximada que se deduce de
+      la dirección IP. Tu nombre en el juego, tu avatar y tu cuenta de Play Games o de Game Center
+      <strong>no</strong> forman parte de estas estadísticas. El identificador de
+      publicidad solo se incluye si aceptaste los anuncios personalizados (y, en
+      iPhone, permitiste el rastreo).
+      <br><strong>Activar y desactivar:</strong> el interruptor
+      <strong>Estadísticas</strong> está en los <strong>Ajustes</strong> del juego.
+      <strong>En iPhone</strong>, en todos los países, empieza
+      <strong>desactivado</strong>: el juego pregunta una vez, después de tu
+      primera partida, y no se mide nada sin tu «sí». <strong>En Android</strong>,
+      en Europa (incluidos el Reino Unido y Suiza) también empieza desactivado, y
+      no se mide nada si no lo activas; en otros lugares se activa solo después de que
+      Google confirma que no estás en Europa. Si nunca usaste el interruptor, cada vez que se abre el juego lo
+      comprueba de nuevo (si Google no responde, vale su última respuesta); hasta
+      entonces, lo que el juego cuenta queda solo en la memoria del dispositivo, y
+      se envía solo si no estás en Europa (si no, se descarta). Aceptar
+      los anuncios no activa las estadísticas, y puedes cambiar de idea cuando
+      quieras.</li>
+    <li><strong>Archivo de ajustes en nuestro sitio:</strong> al abrirse, el juego
+      lee un pequeño archivo en <em>lippegames.github.io</em> que dice cada cuántas
+      partidas aparece un anuncio. Solo descarga el archivo y no envía datos tuyos;
+      como en cualquier página web, quien aloja el sitio (GitHub) recibe la
+      dirección IP del dispositivo.</li>
     <li><strong>Google Play Games (solo en Android):</strong> al abrirse, el juego
       inicia sesión automáticamente con tu cuenta de Google Play Games, si usas
       una en el dispositivo. Google le pasa al juego el identificador y el nombre
@@ -396,26 +576,34 @@
       en el juego (puedes cambiarlo o borrarlo en el Perfil). Si tocas
       <strong>Amigos</strong> y lo permites, el juego muestra cuáles de tus amigos
       de Play Games también juegan Crav. El juego envía a la
-      <strong>clasificación</strong> de Play Games cuántos mapas has vencido; la
+      <strong>clasificación</strong> de Play Games cuántos mapas has superado,
+      y también los <strong>logros</strong> que conseguiste; la
       clasificación y tu perfil de Play Games pueden ser visibles para otros
       jugadores, según la configuración de privacidad de Play Games. Estos datos
       quedan en Google; nosotros no los guardamos. Sin cuenta de Play Games no
       pasa nada de esto y el juego funciona igual.</li>
+    <li><strong>Game Center (solo en iPhone):</strong> el juego solo inicia sesión
+      en el Game Center de Apple cuando tocas <strong>Clasificación</strong> o
+      <strong>Logros</strong> en el Perfil; después, lo hace solo al abrirse. El juego envía a Game Center cuántos mapas has superado y los logros
+      que conseguiste, y no lee tu nombre ni tus amigos de allí. La clasificación y
+      tu perfil de Game Center pueden ser visibles para otros jugadores, según los
+      Ajustes del iPhone. Estos datos quedan en Apple; nosotros no los guardamos.
+      Sin Game Center, el juego funciona igual.</li>
   </ul>
 
   <h2>2. Lo que el juego no recoge</h2>
-  <p>Crav en sí no tiene partidas en línea (Play Games solo muestra amigos y la
-    clasificación) y no nos envía estadísticas de uso
-    ni informes de errores. Las redes de anuncios de la sección 1 pueden
+  <p>Crav en sí no tiene partidas en línea (Play Games y Game Center solo muestran amigos,
+    clasificación y logros) y no nos envía informes de errores. Las redes de anuncios de la sección 1 pueden
     recoger, en sus propios componentes, datos de diagnóstico (errores y
     rendimiento) y datos de interacción con los anuncios. El juego no pide tu
     ubicación (GPS), contactos, fotos, archivos, cámara ni micrófono. Los
-    permisos de Android que muestra son para internet y el estado de la red
-    (anuncios), la vibración del juego, el identificador de publicidad (AD_ID)
+    permisos de Android que muestra son para internet, el estado de la red y de
+    la conexión del teléfono (anuncios), la compra en la tienda, el origen de la
+    instalación (estadísticas), la vibración del juego, el identificador de publicidad (AD_ID)
     y las herramientas de publicidad de Android (Topics y Attribution). Los
     demás (mantener el dispositivo activo, iniciar tras reiniciar y un servicio
-    en primer plano) vienen de las bibliotecas de anuncios de Unity y Google y
-    no recogen datos personales. En iPhone, el único permiso que se pide es el
+    en primer plano) vienen de las bibliotecas de anuncios y de
+    estadísticas de Unity y Google y, por sí solos, no recogen datos personales. En iPhone, el único permiso que se pide es el
     aviso de rastreo descrito arriba.</p>
 
   <h2>3. Para qué se usan los datos</h2>
@@ -423,6 +611,8 @@
     <li>Hacer que el juego funcione y recordar tu progreso en el teléfono.</li>
     <li>Mostrar anuncios.</li>
     <li>Comprobar la compra Premium con la tienda.</li>
+    <li>Entender cómo se juega, para mejorar el juego (estadísticas de uso).</li>
+    <li>Mostrar la clasificación y los logros (Play Games o Game Center).</li>
   </ul>
   <p><strong>No vendemos</strong> tus datos.</p>
 
@@ -433,23 +623,49 @@
     <li><strong>Google</strong> (anuncios de Google AdMob y el mensaje de consentimiento) —
       <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a> y
       <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo usa Google los datos de las apps asociadas</a>.</li>
-    <li><strong>Google</strong> (Google Play, donde se descarga el juego en Android, la compra Premium y Google Play Games: cuenta, amigos y clasificación) —
+    <li><strong>Google</strong> (Google Play, donde se descarga el juego en Android, la compra Premium y Google Play Games: cuenta, amigos, clasificación y logros) —
       <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>.</li>
-    <li><strong>Apple</strong> (App Store, donde se descarga el juego en iPhone, y la compra Premium) —
+    <li><strong>Google</strong> (Firebase Analytics, las estadísticas de uso) —
+      <a href="https://firebase.google.com/support/privacy?hl=es">privacidad en Firebase</a>.</li>
+    <li><strong>GitHub</strong> (aloja nuestro sitio y el archivo de ajustes) —
+      <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.</li>
+    <li><strong>Apple</strong> (App Store, donde se descarga el juego en iPhone, la compra Premium y Game Center: clasificación y logros) —
       <a href="https://www.apple.com/legal/privacy/es/">política de privacidad de Apple</a>.</li>
   </ul>
 
   <h2>5. Cómo borrar tus datos</h2>
-  <p>Los datos del juego viven solo en tu teléfono y se borran cuando
+  <p>Los datos del juego viven solo en tu teléfono. Para borrarlos, abre los
+    <strong>Ajustes</strong> del juego y toca <strong>Borrar mis datos</strong>:
+    se borran tu progreso, monedas, mejoras, perfil y opciones de privacidad, y
+    se cambia el código de la instalación de las estadísticas. Solo quedan el
+    idioma, la música, el sonido, la vibración, la marca de la compra Premium, tu «no» a las
+    estadísticas (si lo diste) y la nota de que los datos se borraron. La
+    respuesta que diste en el aviso de anuncios de Google también queda: el juego
+    no puede borrarla, pero puedes cambiarla en Anuncios, en los Ajustes. Después el
+    juego vuelve al principio y pregunta de nuevo por la privacidad de los
+    anuncios (salvo en un iPhone donde rechazaste el rastreo) y, en iPhone,
+    también por las estadísticas, si no habías dicho «no»; borrar nunca activa las estadísticas de quien las tenía
+    desactivadas. También se borran cuando
     <strong>desinstalas Crav</strong> (o borras los datos de la app en los
-    ajustes de Android). No guardamos ninguna copia. El registro de la compra
+    ajustes de Android). Si la copia de seguridad del dispositivo está activada,
+    Google o Apple puede guardar una copia y devolverla cuando reinstales; para
+    borrarla, elimina la copia en los ajustes del dispositivo. No guardamos ninguna copia de tu progreso. Para detener
+    las estadísticas de uso, desactiva <strong>Estadísticas</strong> en los Ajustes
+    del juego: el conteo se detiene al momento y el código de la instalación se
+    borra del dispositivo. Lo que ya se contó sigue en Google, sin tu nombre,
+    hasta que termine el plazo de conservación de Firebase, incluso después de
+    Borrar mis datos. Como esos registros no llevan nombre ni cuenta, puede que no
+    sepamos cuáles son los tuyos; para pedirlo, escribe al correo de abajo. El registro de la compra
     Premium queda en Google Play o en la App Store; después de reinstalar, solo
     toca <strong>Restaurar compras</strong> en el juego. Para borrar los datos
     de la compra que quedan en Unity, escribe al correo de abajo y nosotros le
     enviamos la solicitud. Los datos de Google
-    Play Games (perfil, amigos y clasificación) quedan en Google: puedes verlos y
+    Play Games (perfil, amigos, clasificación y logros) quedan en Google: puedes verlos y
     borrarlos en la app o en los ajustes de Play Games, incluido borrar tu
-    perfil de Play Games. Los datos de los
+    perfil de Play Games. Los de Game Center (clasificación y logros) quedan en Apple, y los
+    administras en los Ajustes del iPhone, en Game Center. En iPhone, para denunciar un anuncio inapropiado, abre los Ajustes del
+    juego y toca <strong>Denunciar anuncio</strong>: se abre un correo para nosotros
+    y tú eliges qué escribir. Los datos de los
     anuncios quedan en las redes de anuncios: con Unity (Unity LevelPlay, Unity
     Ads e ironSource), según la
     <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">política de privacidad de Unity</a>,
