@@ -53,7 +53,7 @@
 <body>
 <main>
   <h1>Política de Privacidade — Sarrafo</h1>
-  <p class="data">Última atualização: 10 de dezembro de 2026</p>
+  <p class="data">Última atualização: 1º de janeiro de 2027</p>
 
   <p>
     Esta política explica quais dados o jogo <strong>Sarrafo</strong>
@@ -111,20 +111,26 @@
       Plus são vendidos e cobrados pelo Google Play. O jogo recebe só a
       confirmação da compra e o número da transação; <strong>nós não vemos
       nem guardamos dados de cartão ou de pagamento</strong>.
+      <br>O componente de compras da Unity (Unity In-App Purchasing) também
+      pode enviar à Unity um código desta instalação e da sua conta de jogo,
+      dados técnicos do aparelho (modelo, sistema, idioma) e de desempenho e,
+      quando há compra, o produto, o preço e o número da transação, para as
+      compras funcionarem e para relatórios. Isso não depende da sua escolha
+      sobre as estatísticas.
     </li>
     <li>
       <strong>Anúncios (Unity LevelPlay):</strong> quem não tem um plano Premium
       vê anúncios entre as partidas. Durante a partida, um vídeo só aparece
       se você escolher assistir (para voltar no nível em que estava, ao
-      morrer). Os anúncios são escolhidos pelo Unity
+      morrer). Fora dela, também só se você quiser, um vídeo dobra o gold da
+      partida ou empresta um herói por uma partida. Os anúncios são escolhidos pelo Unity
       LevelPlay entre as redes <strong>Unity Ads</strong> e
-      <strong>ironSource</strong> (as duas da Unity) e <strong>Google
-      AdMob</strong>. Para mostrar e medir os anúncios, essas redes podem
+      <strong>Google AdMob</strong>. Para mostrar e medir os anúncios, essas redes podem
       coletar o identificador de publicidade do aparelho,
       informações do aparelho (modelo, sistema, idioma), a localização
       aproximada (país ou região, deduzida pelo endereço IP), dados de
-      desempenho e de falhas do anúncio e como você interage com os
-      anúncios. Você pode redefinir ou desativar o
+      desempenho e de falhas, um código de usuário, as compras feitas no jogo
+      e como você usa o jogo e interage com os anúncios. Você pode redefinir ou desativar o
       identificador de publicidade nas configurações do Android. Com o
       Premium, o jogo não mostra anúncios.
       <br><strong>Anúncios personalizados:</strong> no jogo, em
@@ -133,24 +139,37 @@
       não escolher, eles <strong>não</strong> são personalizados. Dá para
       mudar a qualquer momento no mesmo lugar. No Espaço Econômico Europeu,
       no Reino Unido e na Suíça, essa escolha é feita no aviso de
-      consentimento do Google, que aparece ao abrir o jogo e pode ser aberto
-      de novo em <strong>AJUSTES › PRIVACIDADE › OPÇÕES DE ANÚNCIOS</strong>.
+      consentimento do Google, que aparece depois da primeira partida, antes
+      de qualquer anúncio, e pode ser aberto de novo em <strong>AJUSTES › PRIVACIDADE › OPÇÕES DE ANÚNCIOS</strong>.
       No iPhone e no iPad há diferenças: veja a seção
       <a href="#iphone">iPhone e iPad</a>.
     </li>
-    <li>
-      <strong>Medição de instalações (Google Analytics for Firebase):</strong>
-      conta as instalações e as aberturas do jogo, para sabermos se as
-      campanhas de divulgação trazem jogadores. Junto, ele registra sozinho o
-      uso geral do aplicativo (sessões e tempo de uso) e as compras feitas na
-      loja. Para isso usa dados técnicos
-      do aparelho (modelo, sistema, idioma), o país e a região aproximados
+    <li id="estatisticas">
+      <strong>Estatísticas (Google Analytics for Firebase):</strong> servem
+      para saber onde o jogo precisa melhorar e se as campanhas de divulgação
+      trazem jogadores. O que é enviado: a instalação e as aberturas, o tempo
+      de uso, se você chegou ao lobby, a partida que você começou, venceu, perdeu ou deixou no meio
+      (o número da partida e os segundos jogados), os anúncios que você viu e
+      de que tipo, se você tocou para comprar o Premium, se voltou no dia
+      seguinte e as compras feitas na loja. Junto vão dados técnicos do
+      aparelho (modelo, sistema, idioma), o país e a região aproximados
       (tirados do endereço IP), um identificador que o próprio Firebase cria
       para este aparelho e, se você permitir anúncios personalizados (e, no
-      iPhone, o rastreamento da Apple), o identificador de publicidade. Ele
-      <strong>não</strong> recebe o seu nome de jogador nem as suas ações nas
-      partidas. No Espaço Econômico Europeu, no Reino Unido e na Suíça ele só
-      liga se você aceitar no aviso de consentimento do Google.
+      iPhone, o rastreamento da Apple), o identificador de publicidade. O seu
+      nome de jogador <strong>não</strong> é enviado.
+      <br><strong>Quando elas ligam</strong> (a partir da versão 0.58): no iPhone e no iPad, em qualquer
+      país, e no Espaço Econômico Europeu, no Reino Unido e na Suíça, elas
+      começam <strong>desligadas</strong> e só ligam se você permitir numa
+      pergunta própria; aceitar os anúncios não liga as estatísticas. No
+      Android, nos outros países, começam ligadas, mas só depois que o Google
+      confirma que o aparelho está fora dessa região: a cada abertura, em
+      qualquer país, o jogo faz essa consulta ao serviço de consentimento do
+      Google, e nada é medido antes da resposta
+      (a não ser que você já tenha permitido as estatísticas). Sem resposta, vale a última
+      que ele deu; se nunca houve uma, ficam desligadas. Em todos os casos você liga
+      ou desliga quando quiser em <strong>AJUSTES › PRIVACIDADE ›
+      Estatísticas</strong>. Ao desligar, o jogo para de enviar na hora e
+      apaga o que o Firebase guardou no celular.
     </li>
     <li>
       <strong>Aviso de configuração:</strong> ao abrir, o jogo baixa um
@@ -170,7 +189,7 @@
   <ul>
     <li>Fazer o jogo funcionar: salvar o progresso, montar as partidas online e entregar o que foi comprado.</li>
     <li>Mostrar anúncios a quem não tem um plano Premium.</li>
-    <li>Saber se as campanhas de divulgação trazem jogadores (contagem de instalações).</li>
+    <li>Saber onde o jogo precisa melhorar e se as campanhas de divulgação trazem jogadores (estatísticas).</li>
     <li>Encontrar e corrigir erros.</li>
   </ul>
   <p>Nós <strong>não vendemos</strong> os seus dados.</p>
@@ -180,12 +199,12 @@
     <li>
       <strong>Unity Technologies</strong> (conta de jogo, incluindo o
       identificador do Google Play Games ligado a ela, perfil na nuvem,
-      partidas online e anúncios pelo Unity LevelPlay, Unity Ads e ironSource) —
+      partidas online, compras e anúncios pelo Unity LevelPlay e pelo Unity Ads) —
       <a href="https://unity.com/legal/privacy-policy">política de privacidade da Unity</a>.
     </li>
     <li>
       <strong>Google</strong> (Google Play, compras, Google Play Games,
-      anúncios do Google AdMob e a medição de instalações do Google Analytics
+      anúncios do Google AdMob e as estatísticas do Google Analytics
       for Firebase) —
       <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.
     </li>
@@ -204,9 +223,14 @@
     <p><strong>Como apagar os seus dados do Sarrafo</strong></p>
     <p><strong>Pelo próprio jogo (na hora):</strong> abra
       <strong>AJUSTES › PRIVACIDADE</strong> e toque em
-      <strong>APAGAR MEUS DADOS</strong>; toque de novo para confirmar. O
+      <strong>APAGAR CONTA</strong> (nas versões antigas, APAGAR MEUS DADOS);
+      o jogo mostra o que some e o que fica, e pede a confirmação. O
       perfil na nuvem, a conta de jogo e o perfil do celular são apagados na
-      hora (precisa de internet).</p>
+      hora e não dá para desfazer (precisa de internet; se não der certo, o
+      jogo avisa e nada é dado como apagado). As suas respostas sobre anúncios
+      dadas no jogo e sobre estatísticas também são esquecidas, sem ligar
+      nada: um "não" que você já tinha dado pode continuar valendo, e você
+      muda quando quiser em AJUSTES › PRIVACIDADE.</p>
     <p><strong>Ou por e-mail:</strong></p>
     <ol>
       <li>Escreva para <a href="mailto:contato@lippestudios.com?subject=Sarrafo%20-%20apagar%20dados">contato@lippestudios.com</a>
@@ -225,15 +249,19 @@
     <p>
       <strong>O que fica:</strong> o registro das compras dos planos Premium
       fica com o Google Play, que é quem vende e cobra (por isso o plano volta
-      se você jogar de novo com a mesma conta do Google). O celular também
+      se você jogar de novo com a mesma conta do Google). O que o componente
+      de compras já enviou à Unity fica com ela; para pedir que seja apagado,
+      escreva para o nosso e-mail. O celular também
       guarda o registro das suas compras até você desinstalar o jogo. Os dados de anúncios
-      ficam com a Unity (Unity Ads, ironSource e LevelPlay), pelas regras da
+      ficam com a Unity (Unity Ads e LevelPlay), pelas regras da
       <a href="https://unity.com/legal/privacy-policy">política de privacidade da Unity</a>,
       e com o Google (AdMob), pelas regras da
       <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.
-      Os dados de medição ficam com o Google (Google Analytics for Firebase)
-      por até 14 meses e depois são apagados; eles não levam o seu nome de
-      jogador, então não dá para achá-los a partir da sua conta.
+      A sua conta do Google ou da Apple não é apagada, e o que você respondeu
+      no aviso de consentimento do Google continua valendo no aparelho.
+      As estatísticas ficam com o Google (Google Analytics for Firebase)
+      por até 14 meses e depois são apagadas; elas não levam o seu nome de jogador, então não dá
+      para achá-las a partir da sua conta.
     </p>
   </div>
 
@@ -241,9 +269,13 @@
     <p><strong>How to delete your Sarrafo data (English)</strong></p>
     <p><strong>In the game (right away):</strong> open
       <strong>Settings › Privacy</strong> and tap
-      <strong>DELETE MY DATA</strong>; tap again to confirm. Your cloud
-      profile, game account and on-phone profile are deleted at once (an
-      internet connection is needed).</p>
+      <strong>DELETE ACCOUNT</strong> (DELETE MY DATA in older versions); the
+      game shows what goes and what stays, and asks you to confirm. Your cloud
+      profile, game account and on-phone profile are deleted at once and this
+      can't be undone (an internet connection is needed; if it fails, the game
+      says so). Your in-game answers about ads and statistics are also
+      forgotten, and nothing is turned on: a "no" you had already given may stay
+      in place, and you can change it anytime in Settings › Privacy.</p>
     <p><strong>Or by email:</strong></p>
     <ol>
       <li>Email <a href="mailto:contato@lippestudios.com?subject=Sarrafo%20-%20delete%20data">contato@lippestudios.com</a>
@@ -262,15 +294,19 @@
     <p>
       <strong>What is kept:</strong> the record of Premium purchases stays with
       Google Play, which sells and bills them (so the plan comes back if you
-      play again with the same Google account). Your phone also keeps the
+      play again with the same Google account). What the purchasing component has
+      already sent to Unity stays with Unity; to ask for it to be deleted, write
+      to our email. Your phone also keeps the
       purchase record until you uninstall the game. Ad data stays with Unity (Unity
-      Ads, ironSource and LevelPlay), under the
+      Ads and LevelPlay), under the
       <a href="https://unity.com/legal/privacy-policy">Unity privacy policy</a>,
       and with Google (AdMob), under the
       <a href="https://policies.google.com/privacy">Google privacy policy</a>.
-      Measurement data stays with Google (Google Analytics for Firebase) for up
-      to 14 months and is then deleted; it does not carry your player name, so
-      it cannot be looked up from your account.
+      Your Google or Apple account is not deleted, and what you answered in
+      Google's consent form stays valid on the device.
+      Statistics stay with Google (Google Analytics for Firebase) for up
+      to 14 months and are then deleted; they do not carry your player name, so
+      they cannot be looked up from your account.
       Data stored on your phone is removed when you uninstall the game.
     </p>
   </div>
@@ -345,7 +381,7 @@
   <hr>
   <section id="english" lang="en">
   <h1>Privacy Policy — Sarrafo (English)</h1>
-  <p class="data">Last updated: December 10, 2026</p>
+  <p class="data">Last updated: January 1, 2027</p>
   <p>
     This policy explains what data the game <strong>Sarrafo</strong> (app
     <strong>com.lippegames.sarrafo</strong>, for Android, iPhone and iPad), by <strong>Lippe Studios</strong>,
@@ -376,16 +412,24 @@
     <li><strong>Purchases (Google Play):</strong> the Premium and Premium
       Plus plans are sold and billed by Google Play. The game only receives
       the purchase confirmation and transaction number; <strong>we never see
-      or store card or payment data</strong>.</li>
+      or store card or payment data</strong>.
+      <br>Unity's purchasing component (Unity In-App Purchasing) may also send
+      Unity a code for this installation and your game account, technical device
+      data (model, system, language), performance data and, when there is a
+      purchase, the product, price and transaction number, to make purchases
+      work and for reports. This does not depend on your choice about
+      statistics.</li>
     <li><strong>Ads (Unity LevelPlay):</strong> players without a Premium plan see
       ads between matches. During a match, a video only appears if you choose
-      to watch it (to come back at the level you were at when you died). Ads are chosen by Unity LevelPlay among the
-      <strong>Unity Ads</strong> and <strong>ironSource</strong> networks (both
-      from Unity) and <strong>Google AdMob</strong>. To show and measure ads,
+      to watch it (to come back at the level you were at when you died). Outside
+      the match, again only if you want to, a video doubles the gold of the match
+      or lends you a hero for one match. Ads are chosen by Unity LevelPlay among the
+      <strong>Unity Ads</strong> and <strong>Google AdMob</strong> networks. To show and measure ads,
       these networks may collect the
       device's advertising ID, device information (model, system, language),
-      approximate location (country or region, from the IP address), ad
-      performance and crash data, and how you interact with ads. You can
+      approximate location (country or region, from the IP address),
+      performance and crash data, a user code, purchases made in the game, and
+      how you use the game and interact with ads. You can
       reset or turn off the advertising ID in Android settings. With Premium,
       the game shows no ads.
       <br><strong>Personalized ads:</strong> in the game, under
@@ -393,23 +437,34 @@
       picked for you (personalized). Until you choose, they are
       <strong>not</strong> personalized. You can change it anytime in the same
       place. In the European Economic Area, the United Kingdom and
-      Switzerland, this choice is made in Google's consent form, shown when
-      the game opens and available again under
+      Switzerland, this choice is made in Google's consent form, shown after
+      your first match, before any ad, and available again under
       <strong>Settings › Privacy › Ad options</strong>.
       On iPhone and iPad there are differences: see the
       <a href="#iphone-en">iPhone and iPad</a> section.</li>
-    <li><strong>Install measurement (Google Analytics for Firebase):</strong>
-      counts installs and game launches, so we can tell whether our promotion
-      campaigns bring in players. Along with that, it automatically records
-      general app usage (sessions and time in the app) and purchases made in
-      the store. To do that it uses technical device data
-      (model, system, language), the approximate country and region (derived
-      from the IP address), an identifier that Firebase itself creates for
-      this device and, if you allow personalized ads (and, on iPhone, Apple
-      tracking), the advertising identifier. It does <strong>not</strong>
-      receive your player name or your actions in matches. In the European
-      Economic Area, the United Kingdom and Switzerland it only turns on if
-      you accept in Google's consent form.</li>
+    <li><strong>Statistics (Google Analytics for Firebase):</strong> they tell
+      us where the game needs work and whether our promotion campaigns bring in
+      players. What is sent: the install and game launches, time in the app,
+      whether you reached the lobby, the match you started, won, lost or left halfway (the match number and the
+      seconds played), the ads you watched and their type, whether you tapped to
+      buy Premium, whether you came back the next day, and purchases made in the
+      store. Along with that go technical device data (model, system, language),
+      the approximate country and region (derived from the IP address), an
+      identifier that Firebase itself creates for this device and, if you allow
+      personalized ads (and, on iPhone, Apple tracking), the advertising
+      identifier. Your player name is <strong>not</strong> sent.
+      <br><strong>When they are on</strong> (from version 0.58): on iPhone and iPad, in any country,
+      and in the European Economic Area, the United Kingdom and Switzerland, they
+      start <strong>off</strong> and only turn on if you allow them in a question
+      of their own; accepting ads does not turn statistics on. On Android, in
+      other countries, they start on, but only after Google confirms that the
+      device is outside that region: each time it opens, in any country, the
+      game makes this check with Google's consent service, and nothing is
+      measured before the answer (unless you have already allowed statistics). With no answer, the last one given is used;
+      if there never was one, they stay off. In every case you can turn them on or off
+      anytime under <strong>Settings › Privacy › Statistics</strong>. When you
+      turn them off, the game stops sending right away and deletes what Firebase
+      stored on the phone.</li>
     <li><strong>Configuration file:</strong> when it opens, the game
       downloads a small file from our website (lippegames.github.io) with game
       settings. No data about you is sent beyond what any website visit
@@ -424,7 +479,7 @@
   <ul>
     <li>Making the game work: saving progress, setting up online matches and delivering purchases.</li>
     <li>Showing ads to players without a Premium plan.</li>
-    <li>Knowing whether our promotion campaigns bring in players (install counts).</li>
+    <li>Knowing where the game needs work and whether our promotion campaigns bring in players (statistics).</li>
     <li>Finding and fixing bugs.</li>
   </ul>
   <p>We <strong>do not sell</strong> your data.</p>
@@ -432,11 +487,11 @@
   <h2>4. Who the data is shared with</h2>
   <ul>
     <li><strong>Unity Technologies</strong> (game account, including the
-      linked Google Play Games ID, cloud profile, online matches and ads via
-      Unity LevelPlay, Unity Ads and ironSource) —
+      linked Google Play Games ID, cloud profile, online matches, purchases and ads via
+      Unity LevelPlay and Unity Ads) —
       <a href="https://unity.com/legal/privacy-policy">Unity privacy policy</a>.</li>
     <li><strong>Google</strong> (Google Play, purchases, Google Play Games,
-      Google AdMob ads and Google Analytics for Firebase install measurement) —
+      Google AdMob ads and Google Analytics for Firebase statistics) —
       <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
     <li>Other players in the same match, who see your player name and hero.
       Names with profanity are not shown to anyone.</li>
